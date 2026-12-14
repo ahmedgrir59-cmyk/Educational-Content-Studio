@@ -1,0 +1,55 @@
+Educational Content Studio — v1.15.4 Final Preservation Run
+Date: 2026-09-11
+Version: 1.15.4-legacy-runtime-performance-fidelity-hotfix
+
+Purpose
+-------
+Regression/preservation run after fixing four defects observed by the user in the real browser workflow:
+- progressive command latency followed by Chrome Out of Memory,
+- Legacy slides remaining static with no usable click states,
+- Exact images appearing away from their original position,
+- Safe Capture not exposing real clicks / voice-over metadata.
+
+Results
+-------
+TypeScript: PASS
+Build: PASS
+Core regression: 128/128 PASS
+v1.15.4 runtime/performance/fidelity: 22/22 PASS
+v1.15.3 acceptance/performance preservation: 23/23 PASS
+v1.15.2 editor UX preservation: 24/24 PASS
+Phase 18: 26/26 PASS
+Phase 19: 20/20 PASS
+Phase 20: 25/25 PASS
+Container: 5/5 PASS
+License Service: 5/5 PASS
+Security Foundation: 20/20 PASS
+Security v2: 27/27 PASS
+Teacher Runtime / Recovery: 18/18 PASS
+Desktop foundation: PASS
+Native I/O: PASS
+SECURITY_SHA256.txt: PASS
+SECURITY_V2_SHA256.txt: PASS
+
+Real Chromium smoke
+-------------------
+PASS outer legacy DOM mutation capture
+PASS JavaScript-created Audio capture
+PASS nested iframe mutation propagation into the parent target snapshot
+PASS compact targetHtml capture (no duplicated full body when target is known)
+PASS Exact sibling-placeholder geometry preservation
+PASS nth-child relative X geometry preserved at 50px in the regression fixture
+Evidence: reports/V1_15_4_BROWSER_RUNTIME_SMOKE.txt
+
+Structural memory guard
+-----------------------
+250 repeated large Legacy interaction-state commands: <=48 MiB history, <=50 entries.
+History stores only the touched interaction state for timing edits.
+Oversized single history checkpoints are dropped instead of exceeding the cap.
+Only the active click state owns a live thumbnail iframe.
+
+Limits
+------
+- The user's same real Legacy lesson still requires manual acceptance on this build.
+- Local HTTP full-editor Chromium navigation is blocked by the validation environment policy, so the browser smoke uses page.set_content fixtures rather than the whole editor shell.
+- Windows Tauri EXE E2E remains pending because Rust/Cargo is unavailable in this validation environment.

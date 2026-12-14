@@ -1,0 +1,30 @@
+Educational Content Studio — v1.15.1 Legacy Screen Click-State Hotfix
+Validation summary
+Date: 2026-09-10
+
+Version: 1.15.1-legacy-screen-click-states-hotfix
+Project Schema: v5
+Desktop Bridge: v5
+Security Protocol: v2
+Container Format: v1
+Command API: 105 commands
+
+USER-REPORTED REGRESSION
+A real Legacy multi-screen import displayed the correct 17 primary slides but no nested Base/Click states in the sidebar. The active slide showed Original + Patches with zero internal interaction states.
+
+ROOT CAUSE
+The `.screen` import path counted `.reveal` nodes and mapped them only to editable animation metadata. It did not create `slide.source.legacyInteraction.states`. Phase 18 tests covered `steps/rawSteps` history packages and Safe Capture, but not this specific multi-screen `.screen + .reveal` branch.
+
+FIX
+- `.screen + .reveal` now produces a deterministic exact interaction sequence during import: Base + one internal state per reveal.
+- The sequence uses the exact screen DOM/CSS as its template and settled DOM snapshots for each revealed state.
+- ZIP import rebuilds those snapshots after exact asset hydration so interaction-only media paths remain valid.
+- Interactive multi-screen documents receive a per-screen isolated Safe Capture source.
+- If JavaScript interaction is detected but no deterministic internal states exist, the slide card visibly shows `التفاعل يحتاج التقاط` with a direct Safe Capture action.
+- The current slide auto-expands existing internal states in the sidebar as before.
+
+ACCEPTANCE EXPECTATION
+For a screen containing N `.reveal` nodes, import creates N+1 internal states. Custom JavaScript interactions that cannot be derived from markup are never silently presented as non-interactive; they expose the capture workflow.
+
+LIMIT
+The exact user source HTML/ZIP that produced the screenshot is not present in the verification environment, so final acceptance on that exact file must be done by reopening/reimporting the same source in this hotfix build. Existing projects imported by the old build can retroactively regain deterministic `.reveal` states from their stored Exact reference when opened. Custom JavaScript-only projects may still require reimport of the original source if the old project never stored a capture source.

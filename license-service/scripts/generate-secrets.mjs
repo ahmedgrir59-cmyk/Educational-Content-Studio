@@ -1,0 +1,15 @@
+import fs from "node:fs";
+import path from "node:path";
+import { generateKeyPairSync, randomBytes } from "node:crypto";
+import { root } from "./common.mjs";
+import { rawEd25519PublicKeyB64 } from "../src/crypto.mjs";
+const out = path.resolve(process.argv[2] ?? path.join(root, "secrets"));
+fs.mkdirSync(out, { recursive: true });
+for (const f of ["license-ed25519-private.pem","content-root-key.b64"]) if (fs.existsSync(path.join(out,f))) throw new Error(`Refusing to overwrite existing secret: ${f}`);
+const { privateKey } = generateKeyPairSync("ed25519");
+fs.writeFileSync(path.join(out,"license-ed25519-private.pem"), privateKey.export({type:"pkcs8",format:"pem"}), { mode: 0o600 });
+fs.writeFileSync(path.join(out,"license-ed25519-public-raw.b64"), `${rawEd25519PublicKeyB64(privateKey)}\n`, { mode: 0o644 });
+fs.writeFileSync(path.join(out,"content-root-key.b64"), `${randomBytes(32).toString("base64")}\n`, { mode: 0o600 });
+console.log(`Secrets generated in: ${out}`);
+console.log("KEEP private key and content root key ONLY on the license server. Never ship them with the desktop app.");
+console.log(`Client public key: ${rawEd25519PublicKeyB64(privateKey)}`);

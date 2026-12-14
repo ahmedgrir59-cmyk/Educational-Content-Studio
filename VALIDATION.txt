@@ -1,0 +1,19 @@
+استوديو الدرس — Exact Editing Engine V2
+Version: 1.7.3-phase15-3-exact-patches
+Project schema: v5
+
+Validation:
+- TypeScript typecheck: PASS
+- Build: PASS
+- Full core regression: 76 / 76 PASS
+- Runtime HTTP: HTML 200 / JavaScript 200 / CSS 200
+
+Exact Editing V2 checks covered:
+- Non-destructive legacy patch upsert/revert
+- v4 -> v5 migration
+- Patch replacement assets preserved/remapped on portable copy
+- Command API rejects malformed patch payloads
+- Asset Manager preserves assets referenced by legacy patches
+
+Note:
+This remains the browser-development build before the planned Tauri/Rust desktop and encrypted .ecsproj/.ecsshow commercial format.

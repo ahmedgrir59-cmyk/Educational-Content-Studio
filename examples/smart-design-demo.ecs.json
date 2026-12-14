@@ -1,0 +1,523 @@
+{
+  "schemaVersion": 1,
+  "id": "project-3937c0f6-b85a-4e3a-9cc4-d542f164cd59",
+  "title": "Smart Design Demo",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "aspectRatio": "16:9"
+  },
+  "theme": {
+    "id": "dna-blue-light-v1",
+    "name": "DNA Blue Light",
+    "colors": {
+      "background": "#F7F8FC",
+      "text": "#172033",
+      "primary": "#1D4ED8",
+      "secondary": "#38BDF8",
+      "accent": "#B42345",
+      "card": "#FFFFFF"
+    },
+    "typography": {
+      "headingFont": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+      "bodyFont": "Readex Pro, Segoe UI, Tahoma, Arial, sans-serif",
+      "direction": "rtl"
+    }
+  },
+  "slides": [
+    {
+      "id": "slide-a823a3fa-addd-4a79-9337-209ae7751d57",
+      "name": "غلاف Premium",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-8db32c4d-ee2a-4038-bb9f-0627e2074d62",
+          "name": "عنوان رئيسي",
+          "type": "text",
+          "rect": {
+            "x": 180,
+            "y": 255,
+            "width": 1240,
+            "height": 150,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "عنوان الدرس",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 72,
+            "fontWeight": 800,
+            "color": "#172033",
+            "align": "center",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "shape-e4a99576-7951-4128-9eab-1f8adee493ea",
+          "name": "Accent",
+          "type": "shape",
+          "rect": {
+            "x": 650,
+            "y": 420,
+            "width": 300,
+            "height": 8,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "shape": "rectangle",
+          "fill": "#1D4ED8",
+          "borderColor": "#AFC7F5",
+          "borderWidth": 0,
+          "borderRadius": 99
+        },
+        {
+          "id": "text-21251cfa-268c-4537-a192-b8d3dcd9f4f9",
+          "name": "نص",
+          "type": "text",
+          "rect": {
+            "x": 300,
+            "y": 445,
+            "width": 1000,
+            "height": 90,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 3,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "اكتب وصفًا قصيرًا أو اسم المدرس هنا",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 30,
+            "fontWeight": 600,
+            "color": "#526073",
+            "align": "center",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "native"
+      }
+    },
+    {
+      "id": "slide-45db1c1d-6573-4c61-908e-b488925c8b4b",
+      "name": "شرح + نقاط",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-a2bdfa43-7e76-426a-870a-aefb39bcce93",
+          "name": "عنوان رئيسي",
+          "type": "text",
+          "rect": {
+            "x": 130,
+            "y": 70,
+            "width": 1340,
+            "height": 105,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "الفكرة الرئيسية",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 50,
+            "fontWeight": 800,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "bulletList-6b375012-c413-4430-9d3b-caf71dd93ca8",
+          "name": "نقاط",
+          "type": "bulletList",
+          "rect": {
+            "x": 130,
+            "y": 220,
+            "width": 820,
+            "height": 520,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "items": [
+            "النقطة الأولى",
+            "النقطة الثانية",
+            "النقطة الثالثة",
+            "أضف أو احذف أي عدد من النقاط"
+          ],
+          "bulletStyle": "disc",
+          "gap": 18,
+          "style": {
+            "fontFamily": "Readex Pro, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 34,
+            "fontWeight": 600,
+            "color": "#27354B",
+            "align": "right",
+            "lineHeight": 1.55,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "card-5215a592-ef70-473c-9cb9-b2d67c39d407",
+          "name": "كارت",
+          "type": "card",
+          "rect": {
+            "x": 1010,
+            "y": 250,
+            "width": 450,
+            "height": 410,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 3,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "title": "الخلاصة",
+          "body": "اكتب الفكرة التي تريد تثبيتها عند الطالب.",
+          "background": "#FFFFFF",
+          "borderColor": "#E4EAF3",
+          "accentColor": "#1D4ED8",
+          "borderRadius": 24,
+          "titleColor": "#172033",
+          "bodyColor": "#475467"
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "native"
+      }
+    },
+    {
+      "id": "slide-2ecfa9d3-928a-47e0-affe-cbde698306c4",
+      "name": "سؤال تفاعلي",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-bd817c40-e359-44e5-8a9a-bce186ac4dc8",
+          "name": "عنوان رئيسي",
+          "type": "text",
+          "rect": {
+            "x": 130,
+            "y": 70,
+            "width": 1340,
+            "height": 105,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "اختبر فهمك",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 50,
+            "fontWeight": 800,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "question-da5a6afb-768b-42db-a8bc-7f51b422952f",
+          "name": "سؤال",
+          "type": "question",
+          "rect": {
+            "x": 140,
+            "y": 200,
+            "width": 1320,
+            "height": 590,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "question": "اكتب السؤال هنا",
+          "choices": [
+            "الاختيار الأول",
+            "الاختيار الثاني",
+            "الاختيار الثالث",
+            "الاختيار الرابع"
+          ],
+          "correctIndex": 0,
+          "explanation": "اكتب تفسير الإجابة هنا.",
+          "showAnswer": true,
+          "accentColor": "#1D4ED8"
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "native"
+      }
+    },
+    {
+      "id": "slide-a4bf464c-6a4d-4955-ae1f-749ac576b824",
+      "name": "مقارنة",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-052d5e80-195d-42e1-a2d2-309a5e995b5c",
+          "name": "عنوان رئيسي",
+          "type": "text",
+          "rect": {
+            "x": 130,
+            "y": 70,
+            "width": 1340,
+            "height": 105,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "مقارنة سريعة",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 50,
+            "fontWeight": 800,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "comparison-2ca590d9-5e37-4d9b-ba27-cacfc038a392",
+          "name": "مقارنة",
+          "type": "comparison",
+          "rect": {
+            "x": 120,
+            "y": 205,
+            "width": 1360,
+            "height": 575,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "leftTitle": "الجانب الأول",
+          "rightTitle": "الجانب الثاني",
+          "leftItems": [
+            "نقطة أولى",
+            "نقطة ثانية"
+          ],
+          "rightItems": [
+            "نقطة أولى",
+            "نقطة ثانية"
+          ],
+          "accentColor": "#1D4ED8"
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "native"
+      }
+    },
+    {
+      "id": "slide-583a4b1c-fb34-44d6-90e2-dd3ea9529c19",
+      "name": "استيعاب مقروء",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-e9287928-4f64-4d81-8f66-1ab6514c1cbd",
+          "name": "عنوان رئيسي",
+          "type": "text",
+          "rect": {
+            "x": 130,
+            "y": 70,
+            "width": 1340,
+            "height": 105,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "اقرأ ثم استنتج",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 50,
+            "fontWeight": 800,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "reading-9f7d62e5-be47-430b-87fd-ba4a202f185b",
+          "name": "قطعة قراءة",
+          "type": "reading",
+          "rect": {
+            "x": 145,
+            "y": 205,
+            "width": 1310,
+            "height": 565,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "title": "اقرأ القطعة ثم أجب",
+          "passage": "اكتب نص القطعة هنا. يمكنك تكبير العنصر أو تصغيره وتحريكه مثل أي عنصر آخر داخل الشريحة.",
+          "accentColor": "#0F766E"
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "native"
+      }
+    }
+  ],
+  "sections": [],
+  "assets": [],
+  "metadata": {
+    "createdAt": "2026-09-09T16:00:07.806Z",
+    "updatedAt": "2026-09-09T16:00:07.808Z"
+  }
+}

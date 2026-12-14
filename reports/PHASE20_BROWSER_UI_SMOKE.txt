@@ -1,0 +1,23 @@
+Educational Content Studio — Phase 20 Browser UI Smoke Attempt
+Date: 2026-09-10
+Version: 1.15.0-lesson-director-v2
+
+PURPOSE
+Attempt to open the built editor UI in a real Chromium process after the Phase 20 implementation.
+
+ENVIRONMENT EVIDENCE
+- Chromium major version used by the managed environment: 144.
+- Local preview server responds successfully over HTTP (HTTP 200 from curl).
+- Chromium DevTools target was created for http://ecs.local:4180/web/.
+- Runtime evaluation inside the target reports:
+  href = chrome-error://chromewebdata/
+  body = "ecs.local is blocked / Your organization doesn’t allow you to view this site"
+
+RESULT
+ENVIRONMENT POLICY BLOCKED — NOT A PRODUCT FAILURE AND NOT A UI PASS.
+
+INTERPRETATION
+The managed Chromium policy prevents local/file navigation needed for a fresh full-editor browser smoke in this environment. Therefore this report makes no claim that the complete Phase 20 UI was interactively accepted in Chrome. Static UI contracts, TypeScript compilation, deterministic core tests, and the preservation/security suites remain the authoritative automated evidence for this package.
+
+RELATED EVIDENCE
+Phase 18 Safe Legacy Capture already has separate real-Chrome evidence for its isolated capture flow. A complete Phase 20 UI acceptance should be performed on the user’s normal Windows desktop/browser or the real Tauri executable.

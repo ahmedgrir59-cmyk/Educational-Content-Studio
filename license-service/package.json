@@ -1,0 +1,21 @@
+{
+  "name": "ecs-license-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "keys:generate": "node scripts/generate-secrets.mjs",
+    "license:create": "node scripts/create-license.mjs",
+    "license:list": "node scripts/list-licenses.mjs",
+    "license:renew": "node scripts/renew-license.mjs",
+    "license:revoke": "node scripts/revoke-license.mjs",
+    "license:rotate-code": "node scripts/rotate-license-code.mjs"
+  },
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22.5 <23",
+    "npm": ">=10 <11"
+  }
+}

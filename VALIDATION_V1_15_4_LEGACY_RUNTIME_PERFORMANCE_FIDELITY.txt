@@ -1,0 +1,68 @@
+Educational Content Studio — v1.15.4 Legacy Runtime / Performance / Fidelity Hotfix
+Date: 2026-09-11
+Version: 1.15.4-legacy-runtime-performance-fidelity-hotfix
+
+Purpose
+-------
+Close four defects observed in the user's real browser workflow:
+1) progressive slowness followed by Chrome Out of Memory,
+2) interactive Legacy slides remaining static/edit-only,
+3) imported images appearing away from their true Exact position,
+4) Safe Capture failing to produce usable click states / voice-over metadata.
+
+Implemented corrections
+-----------------------
+- Scoped Undo/Redo snapshots; Legacy timing edits snapshot only the touched state.
+- Hard History budget: 50 entries / 48 MiB. Oversized individual checkpoints are not retained.
+- Web Preview recovery changed from repeated whole-project IndexedDB snapshots to baseline + append-only command journal, with infrequent compaction.
+- Active click thumbnail only: inactive Click rows use lightweight placeholders instead of live iframes.
+- Exact mode no longer overlays heuristic imported Native images on top of the original iframe.
+- Exact standalone extraction preserves sibling ordering using lightweight placeholders so nth-child/grid/flex geometry does not shift.
+- Exact iframe/document event binding is idempotent.
+- Legacy Capture keeps the complete runtime DOM and only marks the target screen.
+- Capture observes DOM mutations, interaction events, media events, JS-created Audio, and nested srcdoc iframe changes.
+- Multi-screen capture stores compact capturedTargetHtml instead of a full-deck body snapshot when possible.
+- Captured Audio can be promoted to slide voice-over when its local Asset is resolved.
+- Local media literals inside capture-only JavaScript are tokenized to ECS project assets.
+- Compact captured-target assets are protected through publish/copy/cleanup.
+
+Automated validation
+--------------------
+TypeScript: PASS
+Build: PASS
+Core regression: 128 / 128 PASS
+v1.15.4 runtime/performance/fidelity contract: 22 / 22 PASS
+v1.15.3 acceptance/performance preservation: 23 / 23 PASS
+v1.15.2 editor UX preservation: 24 / 24 PASS
+Phase 18: 26 / 26 PASS
+Phase 19: 20 / 20 PASS
+Phase 20: 25 / 25 PASS
+Container: 5 / 5 PASS
+License Service: 5 / 5 PASS
+Security Foundation: 20 / 20 PASS
+Security v2: 27 / 27 PASS
+Teacher Runtime / Recovery: 18 / 18 PASS
+Desktop foundation contract: PASS
+Native I/O contract: PASS
+SECURITY_SHA256.txt direct verification: PASS
+SECURITY_V2_SHA256.txt direct verification: PASS
+
+Real Chromium smoke
+-------------------
+PASS target-screen capture uses targetHtml rather than full body fallback.
+PASS outer DOM mutation captured.
+PASS JS-created Audio detected.
+PASS nested iframe mutation propagated into parent target snapshot.
+PASS Exact standalone fidelity kept three screen positions with two lightweight placeholders.
+PASS nth-child geometry test retained expected relative X = 50px.
+Evidence: reports/V1_15_4_BROWSER_RUNTIME_SMOKE.txt
+
+Synthetic memory/performance guard
+----------------------------------
+250 repeated Legacy interaction-state commands remain <= 48 MiB History and <= 50 entries.
+The core stress run is a structural guard, not a Windows/Chrome acceptance benchmark.
+
+Manual acceptance still required
+--------------------------------
+The user's same real Legacy lesson must be reopened in this build and retested for the four reported defects.
+Windows Tauri EXE E2E remains pending because Rust/Cargo is unavailable in this environment.

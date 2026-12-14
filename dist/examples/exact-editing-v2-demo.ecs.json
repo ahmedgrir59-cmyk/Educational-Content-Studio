@@ -1,0 +1,123 @@
+{
+  "format": "ecs-project",
+  "schemaVersion": 5,
+  "id": "project-420698c5-c1ee-4048-8e5d-45fbbe9f4eb3",
+  "title": "تجربة التحرير المطابق",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "aspectRatio": "16:9"
+  },
+  "theme": {
+    "id": "dna-blue-light-v1",
+    "name": "DNA Blue Light",
+    "colors": {
+      "background": "#F7F8FC",
+      "text": "#172033",
+      "primary": "#1D4ED8",
+      "secondary": "#38BDF8",
+      "accent": "#B42345",
+      "card": "#FFFFFF"
+    },
+    "typography": {
+      "headingFont": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+      "bodyFont": "Readex Pro, Segoe UI, Tahoma, Arial, sans-serif",
+      "direction": "rtl"
+    }
+  },
+  "slides": [
+    {
+      "id": "slide-f5caa26c-473e-41ab-b4ff-14b077d15860",
+      "name": "شريحة Legacy أصلية",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-663ddfec-e958-435a-9f38-fdfaa4098590",
+          "name": "نص",
+          "type": "text",
+          "rect": {
+            "x": 170,
+            "y": 140,
+            "width": 650,
+            "height": 150,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "تجربة التحرير المطابق",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 54,
+            "fontWeight": 700,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "legacy-html",
+        "origin": "demo.html",
+        "preserveOriginalLayout": true,
+        "legacyPatches": [
+          {
+            "id": "legacy-n1-text-value",
+            "nodeId": "n1",
+            "kind": "text",
+            "value": "العنوان بعد التعديل"
+          },
+          {
+            "id": "legacy-n1-style-color",
+            "nodeId": "n1",
+            "kind": "style",
+            "property": "color",
+            "value": "#7c2d12"
+          }
+        ],
+        "fidelity": {
+          "score": 100,
+          "grade": "HIGH",
+          "matchedSignals": [
+            "original DOM/CSS"
+          ],
+          "warnings": [],
+          "reference": {
+            "kind": "exact-html",
+            "label": "Demo exact",
+            "exact": true,
+            "sourcePath": "demo.html",
+            "html": "<!doctype html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\"><style>html,body{margin:0;width:100%;height:100%;overflow:hidden}body{display:grid;place-items:center;background:linear-gradient(135deg,#fff7ed,#fde68a);font-family:Tahoma}.card{width:70%;padding:44px;border-radius:34px;background:white;box-shadow:0 30px 70px #92400e2b;text-align:center}h1{margin:0 0 18px;color:#1e3a5f;font-size:54px}.note{color:#6b7280;font-size:24px}</style></head><body><div class=\"card\"><h1>العنوان الأصلي</h1><div class=\"note\">اضغط تحرير ثم اختر العنصر من نفس العرض.</div></div></body></html>"
+          }
+        }
+      }
+    }
+  ],
+  "sections": [],
+  "assets": [],
+  "masters": [],
+  "components": [],
+  "metadata": {
+    "createdAt": "2026-09-10T11:47:03.722Z",
+    "updatedAt": "2026-09-10T11:47:03.722Z",
+    "engineVersion": "1.7.3-phase15-3-exact-patches"
+  }
+}

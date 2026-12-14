@@ -1,0 +1,20 @@
+PASS  Bridge protocol v5
+PASS  Teacher runtime capability enabled
+PASS  Encrypted show publish/open native commands registered
+PASS  Show operations require Present capability
+PASS  Runtime-only compiler exists
+PASS  Teacher runtime is mounted in app
+PASS  Exact legacy playback preserved
+PASS  Native recovery commands registered
+PASS  Recovery is encrypted with distinct container kinds
+PASS  Recovery key is device/session derived
+PASS  Recovery journal is append-only and fsyncs
+PASS  Clean baseline does not create false recovery prompt
+PASS  Recovery replays commands rather than plaintext snapshots per edit
+PASS  Desktop recovery avoids IndexedDB path
+PASS  No recovery localStorage
+PASS  Native full save embeds portable native assets then strips cache paths
+PASS  Published show strips waveform metadata
+PASS  Teacher controls include notes/answers/fullscreen
+
+Teacher runtime + recovery checks: 18/18 PASS

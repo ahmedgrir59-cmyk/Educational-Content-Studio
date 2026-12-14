@@ -1,0 +1,156 @@
+{
+  "format": "ecs-project",
+  "schemaVersion": 4,
+  "id": "project-f3efcc83-3039-4a0b-beb4-906e07ac032e",
+  "title": "Copilot Demo",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "aspectRatio": "16:9"
+  },
+  "theme": {
+    "id": "dna-blue-light-v1",
+    "name": "DNA Blue Light",
+    "colors": {
+      "background": "#F7F8FC",
+      "text": "#172033",
+      "primary": "#1D4ED8",
+      "secondary": "#38BDF8",
+      "accent": "#B42345",
+      "card": "#FFFFFF"
+    },
+    "typography": {
+      "headingFont": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+      "bodyFont": "Readex Pro, Segoe UI, Tahoma, Arial, sans-serif",
+      "direction": "rtl"
+    }
+  },
+  "slides": [
+    {
+      "id": "slide-11144de4-a618-4b28-abee-76cca5be5a6b",
+      "name": "تجربة Copilot",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-21638dc1-c826-4384-90c6-230d66654297",
+          "name": "عنوان رئيسي",
+          "type": "text",
+          "rect": {
+            "x": 170,
+            "y": 85,
+            "width": 1260,
+            "height": 110,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "الحضارة المصرية القديمة",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 54,
+            "fontWeight": 700,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "text-8fccf920-85dc-4cf4-a8f0-c58883607dde",
+          "name": "نص",
+          "type": "text",
+          "rect": {
+            "x": 180,
+            "y": 250,
+            "width": 620,
+            "height": 150,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "ازدهرت الحضارة نتيجة عوامل متعددة.",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 32,
+            "fontWeight": 700,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "card-46c1231f-517d-4292-a3f2-5ac68dafc7ba",
+          "name": "كارت",
+          "type": "card",
+          "rect": {
+            "x": 880,
+            "y": 245,
+            "width": 520,
+            "height": 280,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "title": "عامل مهم",
+          "body": "الموقع الجغرافي ونهر النيل.",
+          "background": "#FFFFFF",
+          "borderColor": "#E4EAF3",
+          "accentColor": "#1D4ED8",
+          "borderRadius": 24,
+          "titleColor": "#172033",
+          "bodyColor": "#475467"
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "native"
+      }
+    }
+  ],
+  "sections": [],
+  "assets": [],
+  "masters": [],
+  "components": [],
+  "metadata": {
+    "createdAt": "2026-09-10T05:41:17.527Z",
+    "updatedAt": "2026-09-10T05:41:17.527Z",
+    "engineVersion": "1.5.0-phase13-command-api"
+  }
+}

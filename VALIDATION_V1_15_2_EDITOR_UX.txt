@@ -1,0 +1,57 @@
+Educational Content Studio — v1.15.2 Editor UX Closure
+Date: 2026-09-10
+
+Version: 1.15.2-editor-ux-closure
+Project Schema: v5
+Desktop Bridge: v5
+Security Protocol: v2
+ECS Container: v1
+
+USER-REPORTED REGRESSION ADDRESSED
+- Selecting an element / releasing the mouse without a real edit must not restart the Legacy slide.
+- A separate "حفظ الشريحة" action is required in addition to the full "حفظ المشروع" action.
+- Previously agreed visual-editing controls must be visible in the actual Exact editor, not exist only in model/command code.
+
+IMPLEMENTED UX CLOSURE
+- Exact Legacy selection updates inspector/context tools locally without a full app render.
+- Pointer-up with no movement does not dispatch or render.
+- Native selection with no movement refreshes local selection UI only.
+- Exact text/style/visibility/attribute patches update the live DOM and commit without remounting the scene.
+- Zoom and workspace pan update the viewport in place.
+- Per-slide checkpoints + dirty state + thumbnail dirty dot + independent Save Slide button.
+- Full Save Project remains a separate operation and marks all slides clean.
+- Recovery/autosave is labelled as recovery protection, not as manual project save.
+- Exact text: font, size stepper, B/I/U, alignment, text/background colors.
+- Exact image: replace, contain/cover/fill, crop position, drag/resize, opacity/rotation.
+- Exact visual/icon: fill/stroke/background/border, border thickness, radius, shadow, front/back, hide/remove non-destructively.
+- Exact scene/background image replacement.
+- Visibility assignment: Base / Click N / append new click; state trigger modes preserved.
+- State edit scope: current / current onward / all.
+- Original Legacy audio/video inventory is surfaced after frame load; play/replace/promote-to-montage actions are available.
+- Promoted Legacy media can coexist as native overlay tracks over the preserved Exact scene.
+- Hybrid timeline retains click lane, time ruler, playhead, trim/split/fade/volume facilities already present.
+
+AUTOMATED VALIDATION
+- v1.15.2 editor UX static contract: 25/25 PASS
+- Phase 18 static contract: 26/26 PASS
+- Phase 19 static contract: 20/20 PASS
+- Phase 20 static contract: 25/25 PASS
+- TypeScript typecheck: PASS
+- Build/static copy: PASS
+- Core regression: 121/121 PASS
+- ECS container tests: 5/5 PASS
+- License service tests: 5/5 PASS
+- Security foundation: 20/20 PASS
+- Security v2: 27/27 PASS
+- Teacher Runtime + Recovery: 18/18 PASS
+- Desktop native-I/O contract: PASS
+- Native filesystem + ZIP contract: PASS
+
+BROWSER VALIDATION NOTE
+A Chromium full-editor smoke run was attempted in this execution environment. The browser returned ERR_BLOCKED_BY_ADMINISTRATOR / "Your organization doesn't allow you to view this site" for both local HTTP and file URLs. Therefore this report does NOT claim a full browser interaction pass here. The source/build/contracts pass, but final manual acceptance for the no-restart behavior must be performed on the user's Windows browser with the real Legacy lesson.
+
+KNOWN LIMITS NOT CLAIMED AS CLOSED
+- Arbitrary semantic Group/Ungroup for every unknown Legacy DOM structure is not guaranteed; recognizable icon/card/item wrappers are selected as visual groups.
+- Item-level styling inside a monolithic old BulletList depends on whether the source DOM exposes items independently.
+- Voice split exactly "at Click N" is not guessed without a real timing marker.
+- Complex PDF ingestion, Remote Generative AI, and Windows Tauri EXE validation remain separate future work.

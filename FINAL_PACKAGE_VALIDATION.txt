@@ -1,0 +1,36 @@
+Educational Content Studio — Final Source Candidate Validation
+Version: 1.15.5-release-blockers-memory-architecture
+Date: 2026-09-12
+
+AUTOMATED SOURCE GATES
+- TypeScript: PASS
+- Build: PASS
+- Core: 128/128 PASS
+- Container: 7/7 PASS
+- License: 7/7 PASS
+- Phase 18: 26/26 PASS
+- Phase 19: 20/20 PASS
+- Phase 20: 25/25 PASS
+- v1.15.2 preservation: 24/24 PASS
+- v1.15.3 preservation: 23/23 PASS
+- v1.15.4 preservation: 22/22 PASS
+- v1.15.5 release blockers: 35/35 PASS
+- v1.15.5 strict stress: PASS
+- Security Foundation: 20/20 PASS
+- Security v2: 28/28 PASS
+- Teacher Runtime/Recovery: 18/18 PASS
+- Desktop/Native static contracts: PASS
+- Security hash manifests: PASS
+
+RELEASE GATE
+All technical/static security checks PASS except two environment-generated reproducibility artifacts:
+- package-lock.json: PENDING real npm registry/cache on release machine
+- src-tauri/Cargo.lock: PENDING Rust/Cargo on release machine
+
+This package is a FINAL SOURCE RELEASE CANDIDATE, not a validated commercial Windows executable.
+Do not distribute as the commercial client until GENERATE_RELEASE_LOCKS_WINDOWS.bat and BUILD_SECURED_DESKTOP_WINDOWS.bat both succeed on the real Windows release machine and E2E acceptance is completed.
+
+PACKAGING RULES
+- PACKAGE_FILE_SHA256.txt covers every delivered file except itself.
+- replacement-backups, node_modules, .git, Rust target, and transient caches are excluded.
+- No fabricated lockfiles are included.

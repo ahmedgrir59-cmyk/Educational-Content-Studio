@@ -1,0 +1,13 @@
+Educational Content Studio — Phase 18B Browser Capture Validation
+Date: 2026-09-10
+Browser: Chrome 144 (real Chromium DOM/iframe through Xvfb)
+
+RESULT: PASS
+Captured unique states: 3
+Base captured: PASS
+Step 1 captured: PASS
+Step 2 captured: PASS
+Sanitized stored DOM (no script/inline handlers): PASS
+Sandbox blocked parent DOM access: PASS
+
+Method: compiled Phase 18 legacyCapture/legacyPatches runtime was executed inside a real Chromium page; the legacy fixture ran in iframe sandbox=allow-scripts and produced Base + two click-driven DOM mutations.

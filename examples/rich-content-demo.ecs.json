@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 1,
+  "id": "project-6d4eb656-a099-45cf-9e3c-4f436cad617e",
+  "title": "Rich Content Demo",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "aspectRatio": "16:9"
+  },
+  "theme": {
+    "id": "dna-blue-light-v1",
+    "name": "DNA Blue Light",
+    "colors": {
+      "background": "#F7F8FC",
+      "text": "#172033",
+      "primary": "#1D4ED8",
+      "secondary": "#38BDF8",
+      "accent": "#B42345",
+      "card": "#FFFFFF"
+    },
+    "typography": {
+      "headingFont": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+      "bodyFont": "Readex Pro, Segoe UI, Tahoma, Arial, sans-serif",
+      "direction": "rtl"
+    }
+  },
+  "slides": [
+    {
+      "id": "slide-0a7d0715-9cc1-4246-826e-39868fa56ebc",
+      "name": "Rich Elements",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-93300a59-4ee2-4e48-9693-20d940b25ff7",
+          "name": "نص",
+          "type": "text",
+          "rect": {
+            "x": 160,
+            "y": 90,
+            "width": 1280,
+            "height": 120,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "text": "عناصر تعليمية قابلة للتعديل",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 54,
+            "fontWeight": 700,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "bulletList-16edb7ab-6721-494f-968d-2fabd5c1e2c7",
+          "name": "نقاط",
+          "type": "bulletList",
+          "rect": {
+            "x": 170,
+            "y": 240,
+            "width": 700,
+            "height": 460,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "items": [
+            "النقطة الأولى",
+            "النقطة الثانية",
+            "النقطة الثالثة"
+          ],
+          "bulletStyle": "disc",
+          "gap": 18,
+          "style": {
+            "fontFamily": "Readex Pro, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 34,
+            "fontWeight": 600,
+            "color": "#27354B",
+            "align": "right",
+            "lineHeight": 1.55,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "card-c9bedf01-1d89-4485-9536-ad5e2733a41e",
+          "name": "كارت",
+          "type": "card",
+          "rect": {
+            "x": 930,
+            "y": 260,
+            "width": 500,
+            "height": 330,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "title": "عنوان مهم",
+          "body": "اكتب شرحًا مختصرًا وواضحًا هنا.",
+          "background": "#FFFFFF",
+          "borderColor": "#E4EAF3",
+          "accentColor": "#1D4ED8",
+          "borderRadius": 24,
+          "titleColor": "#172033",
+          "bodyColor": "#475467"
+        }
+      ],
+      "source": {
+        "kind": "native"
+      }
+    },
+    {
+      "id": "slide-ac2fba68-06da-4cd5-b937-f3ef45ca88a7",
+      "name": "Question",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "question-38694953-d9f4-4798-8ea5-4edbe5acdabe",
+          "name": "سؤال",
+          "type": "question",
+          "rect": {
+            "x": 150,
+            "y": 120,
+            "width": 1300,
+            "height": 650,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "question": "اكتب السؤال هنا",
+          "choices": [
+            "الاختيار الأول",
+            "الاختيار الثاني",
+            "الاختيار الثالث",
+            "الاختيار الرابع"
+          ],
+          "correctIndex": 0,
+          "explanation": "اكتب تفسير الإجابة هنا.",
+          "showAnswer": true,
+          "accentColor": "#1D4ED8"
+        }
+      ],
+      "source": {
+        "kind": "native"
+      }
+    },
+    {
+      "id": "slide-f319f6b8-d2c6-4298-aa3c-28a9c33bd9fb",
+      "name": "Comparison",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "comparison-39043f2e-b1ba-4cfb-99fb-1e2519947f8d",
+          "name": "مقارنة",
+          "type": "comparison",
+          "rect": {
+            "x": 120,
+            "y": 150,
+            "width": 1360,
+            "height": 590,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "leftTitle": "الجانب الأول",
+          "rightTitle": "الجانب الثاني",
+          "leftItems": [
+            "نقطة أولى",
+            "نقطة ثانية"
+          ],
+          "rightItems": [
+            "نقطة أولى",
+            "نقطة ثانية"
+          ],
+          "accentColor": "#1D4ED8"
+        }
+      ],
+      "source": {
+        "kind": "native"
+      }
+    },
+    {
+      "id": "slide-b48db44b-e046-400c-b7c2-47bbd7e5bbd1",
+      "name": "Reading",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "reading-7e70a0cc-eeec-4262-b894-8fc139c5291e",
+          "name": "قطعة قراءة",
+          "type": "reading",
+          "rect": {
+            "x": 160,
+            "y": 150,
+            "width": 1280,
+            "height": 560,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "title": "اقرأ القطعة ثم أجب",
+          "passage": "اكتب نص القطعة هنا. يمكنك تكبير العنصر أو تصغيره وتحريكه مثل أي عنصر آخر داخل الشريحة.",
+          "accentColor": "#0F766E"
+        },
+        {
+          "id": "note-b51af0c5-d5ad-4cdc-83d3-0bf3a8e4ad08",
+          "name": "ملاحظة",
+          "type": "note",
+          "rect": {
+            "x": 350,
+            "y": 735,
+            "width": 900,
+            "height": 110,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "text": "معلومة أو ملاحظة مهمة للطالب.",
+          "variant": "info"
+        }
+      ],
+      "source": {
+        "kind": "native"
+      }
+    },
+    {
+      "id": "slide-0fa83623-5d7c-4322-8ebe-1220ff0cb30a",
+      "name": "Shapes",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "shape-1b508a1d-74d0-43c6-b5c2-71da4eee9df3",
+          "name": "شكل",
+          "type": "shape",
+          "rect": {
+            "x": 250,
+            "y": 260,
+            "width": 400,
+            "height": 260,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "shape": "rectangle",
+          "fill": "#EAF3FF",
+          "borderColor": "#AFC7F5",
+          "borderWidth": 2,
+          "borderRadius": 28
+        },
+        {
+          "id": "shape-d608cc43-9f30-4f11-b3bf-f0aae4229fd5",
+          "name": "شكل",
+          "type": "shape",
+          "rect": {
+            "x": 850,
+            "y": 220,
+            "width": 300,
+            "height": 300,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "shape": "circle",
+          "fill": "#FFF0F6",
+          "borderColor": "#D85B87",
+          "borderWidth": 2,
+          "borderRadius": 28
+        }
+      ],
+      "source": {
+        "kind": "native"
+      }
+    }
+  ],
+  "sections": [],
+  "assets": [],
+  "metadata": {
+    "createdAt": "2026-09-09T15:32:17.549Z",
+    "updatedAt": "2026-09-09T15:32:17.551Z"
+  }
+}

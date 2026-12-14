@@ -1,0 +1,59 @@
+Educational Content Studio — Phase 19 AI Scene Assistant
+Validation summary
+Date: 2026-09-10
+
+Version: 1.14.0-ai-scene-assistant
+Project Schema: v5
+Desktop Bridge: v5
+Security Protocol: v2
+Container Format: v1
+Command API: 105 commands
+Copilot protocol: ecs-copilot v1
+Local provider: local-scene-v2 / Scene Assistant
+
+PHASE 19 IMPLEMENTATION
+- Scene-aware Arabic multi-line instruction parsing on top of the existing command system.
+- Review-first flow: intent -> Command Plan -> dry-run/review -> one Batch -> one Undo.
+- Scopes: selected element, current interaction state, current slide, current section, project.
+- Locks: content, design, media, interactions/clicks, timing.
+- Final lock gate classifies native commands and Exact-Legacy text/style/visibility patches.
+- Native title/text editing: content, font size, text color, alignment and placement.
+- Native title background request creates a normal editable Shape behind the title instead of inventing unsupported TextBox CSS state.
+- Native image move/relative resize and reveal ordering.
+- Native reveal instructions: from start, Click N, with previous, after previous; explicit auto delay is represented through normal element animation timing.
+- Current Legacy interaction-state trigger: click, with previous, after previous, automatic with explicit delay.
+- Exact-Legacy selected DOM node editing remains non-destructive through state-aware patches.
+- Read-only “explain current slide” mode creates no commands.
+- Desktop planning and apply paths both require native AI capability.
+- Commercial/security decisions from the master technical report are recorded in docs/COMMERCIAL_PRODUCT_DECISIONS.md.
+
+VALIDATION RESULTS
+- Phase 18 preservation static contract: 21/21 PASS
+- Phase 19 static contract: 20/20 PASS
+- TypeScript typecheck: PASS
+- TypeScript build/static copy: PASS
+- Full core regression: 112/112 PASS
+- ECS container security tests: 5/5 PASS
+- License service tests: 5/5 PASS
+- Security foundation checks: 20/20 PASS
+- Security v2 checks: 27/27 PASS
+- Teacher runtime + recovery checks: 18/18 PASS
+- Desktop native-I/O contract: PASS
+- Native filesystem + ZIP static contract: PASS
+- Generated production secrets packaged: NO (verified by security:v2 check)
+
+PRESERVATION
+Phase 18 interaction states, timing modes, Safe Legacy Capture, encrypted ECS containers, licensing, Teacher Runtime and encrypted recovery remain passing after Phase 19 changes.
+
+INTENTIONAL LIMITS
+- This is NOT Remote Generative AI. The current Scene Assistant is local/deterministic and deliberately refuses to invent missing semantic/timing values.
+- Voice-over splitting “at a click” requires a real time marker; the assistant does not guess a timestamp.
+- Independent per-item styling/reveal inside the current monolithic BulletList still needs item-level rich-list modeling or an explicit structural conversion.
+- Arbitrary creative whole-slide redesign belongs to the later Lesson Director / remote provider path and must still use Review/Command/Undo.
+- A managed Chrome policy in the current environment blocks localhost/file navigation for a fresh full-editor UI smoke. Phase 19 therefore has static UI contract + core integration validation, while the previously completed Phase 18 Safe Legacy Capture retains its separate real-Chrome evidence.
+
+WINDOWS BUILD NOTE
+Rust/Cargo is not installed in the current verification environment, so a real Windows Tauri executable was not compiled here. Windows EXE end-to-end capability, tamper, performance and installer validation remain future release gates.
+
+MANUAL ACCEPTANCE NOTE
+A real user Legacy lesson should still be used for manual visual/interaction acceptance before commercial release. Phase 19 automated status does not replace that product acceptance pass.

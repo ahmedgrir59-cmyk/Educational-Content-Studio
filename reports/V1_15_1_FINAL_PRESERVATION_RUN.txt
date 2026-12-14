@@ -1,0 +1,1019 @@
+=== v1.15.1 FINAL PRESERVATION RUN (POST AUTO-REPAIR) ===
+UTC 2026-09-10T19:43:15Z
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix phase18:check
+> node scripts/check-phase18.mjs
+
+PASS src/core/types.ts: legacyInteraction?: LegacyInteractionSequence
+PASS src/core/types.ts: stateId?: Id
+PASS src/core/legacyInteractions.ts: materializeLegacyInteractionHtml
+PASS src/import/packageImporter.ts: groupHistorySteps
+PASS src/import/packageImporter.ts: legacyInteraction
+PASS src/runtime/teacherRuntime.ts: legacyInteraction
+PASS src/editor/main.ts: legacyActiveStateBySlide
+PASS src/editor/main.ts: data-timeline-seek
+PASS src/editor/main.ts: splitMediaAtPlayhead
+PASS src/core/projectOps.ts: legacyInteraction
+PASS src/core/assetManager.ts: legacyInteraction
+PASS src/core/commands.ts: legacy.interactionStateUpdate
+PASS src/runtime/teacherRuntime.ts: armAutomaticLegacy
+PASS src/editor/main.ts: legacy-state-trigger
+PASS src/core/types.ts: capturedBodyHtml?: string
+PASS src/core/legacyCapture.ts: ECS_LEGACY_CAPTURE_MESSAGE
+PASS src/import/exactLegacy.ts: buildLegacyCaptureReference
+PASS src/core/commands.ts: legacy.interactionReplace
+PASS src/editor/main.ts: legacy-capture-frame
+PASS web/index.html: legacy-replace-media-input
+PASS web/styles.css: click-lane
+PASS src/core/legacyInteractions.ts: buildRevealInteractionFromReference
+PASS src/import/legacyStandalone.ts: slide.source!.legacyInteraction=interaction
+PASS src/core/projectFormat.ts: buildRevealInteractionFromReference
+PASS src/core/legacyCapture.ts: isolateLegacyCaptureScreenReference
+PASS src/editor/main.ts: data-legacy-capture-slide
+Phase 18 static contract: 26/26 PASS
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix phase19:check
+> node scripts/check-phase19.mjs
+
+PASS src/core/copilot.ts: export type CopilotScope = "selection" | "state" | "slide" | "section" | "project"
+PASS src/core/copilot.ts: export type CopilotLocks
+PASS src/core/copilot.ts: activeStateId?: string
+PASS src/core/copilot.ts: legacyNodeId?: string
+PASS src/core/copilot.ts: appendSceneScenarioCommands
+PASS src/core/copilot.ts: explainScene
+PASS src/core/copilot.ts: providerId: "local-scene-v2"
+PASS src/core/copilot.ts: name: "Scene Assistant"
+PASS src/core/copilot.ts: commandAllowedByLocks
+PASS src/core/copilot.ts: shape.name="خلفية العنوان"
+PASS src/editor/main.ts: data-copilot-lock
+PASS src/editor/main.ts: requireSecurityCapability("ai")
+PASS src/editor/main.ts: activeStateId:activeLegacyStateId
+PASS src/editor/main.ts: legacyNodeId:legacyNodeSelection?.nodeId
+PASS web/styles.css: .copilot-locks
+PASS src/desktop/security.ts: | "ai"
+PASS tests/core.test.mjs: Phase 19 scene assistant parses a multi-line native scene scenario
+PASS tests/core.test.mjs: Phase 19 exact legacy selected-node scenario emits state-aware patches
+PASS tests/core.test.mjs: Phase 19 native title scenario can create a reviewable background shape
+PASS tests/core.test.mjs: Phase 19 locks also block exact legacy text/style patches
+Phase 19 static contract: 20/20 PASS
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix phase20:check
+> node scripts/check-phase20.mjs
+
+PASS src/core/lessonDirector.ts: export type VisualRecipeId
+PASS src/core/lessonDirector.ts: export type CoverageLedger
+PASS src/core/lessonDirector.ts: directLessonStoryboard
+PASS src/core/lessonDirector.ts: resolveLessonDirectorBrief
+PASS src/core/lessonDirector.ts: "branch-map"
+PASS src/core/lessonDirector.ts: "cause-flow"
+PASS src/core/lessonDirector.ts: briefUnderstood
+PASS src/core/constraintLayout.ts: gridRects
+PASS src/core/constraintLayout.ts: splitMediaLayout
+PASS src/core/constraintLayout.ts: branchLayout
+PASS src/import/documentText.ts: extractDocxText
+PASS src/import/documentText.ts: extractSourceDocument
+PASS src/editor/main.ts: lesson-director-brief
+PASS src/editor/main.ts: coverage-ledger
+PASS src/editor/main.ts: data-story-recipe
+PASS src/editor/main.ts: requireSecurityCapability("content_builder")
+PASS web/index.html: lesson-source-input
+PASS web/styles.css: .coverage-gauge
+PASS web/styles.css: .director-understood
+PASS tests/core.test.mjs: Phase 20 Lesson Director keeps complete source coverage
+PASS tests/core.test.mjs: Phase 20 recognizes division content as branch-map recipe
+PASS tests/core.test.mjs: Phase 20 Constraint Layout keeps generated recipe rectangles
+PASS tests/core.test.mjs: Phase 20 DOCX ingestion extracts paragraphs and list items locally
+PASS tests/core.test.mjs: Phase 20 Arabic director brief overrides deterministic planning controls
+PASS tests/core.test.mjs: Phase 20 guided reveal groups compile into shared reveal orders
+Phase 20 static contract: 25/25 PASS
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix typecheck
+> tsc --noEmit
+
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix test
+> npm run build && node --test tests/*.test.mjs
+
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix build
+> tsc && node scripts/copy-static.mjs
+
+TAP version 13
+# Subtest: ECS container is binary, encrypted and round-trips
+ok 1 - ECS container is binary, encrypted and round-trips
+  ---
+  duration_ms: 1.649076
+  type: 'test'
+  ...
+# Subtest: changing extension is irrelevant because format is magic-based
+ok 2 - changing extension is irrelevant because format is magic-based
+  ---
+  duration_ms: 0.350017
+  type: 'test'
+  ...
+# Subtest: wrong content key cannot open ECS container
+ok 3 - wrong content key cannot open ECS container
+  ---
+  duration_ms: 0.572236
+  type: 'test'
+  ...
+# Subtest: single-byte tampering is detected by authenticated encryption
+ok 4 - single-byte tampering is detected by authenticated encryption
+  ---
+  duration_ms: 0.269107
+  type: 'test'
+  ...
+# Subtest: show containers use a distinct authenticated kind
+ok 5 - show containers use a distinct authenticated kind
+  ---
+  duration_ms: 0.394824
+  type: 'test'
+  ...
+# Subtest: slide add, move, duplicate and delete remain command-driven
+ok 6 - slide add, move, duplicate and delete remain command-driven
+  ---
+  duration_ms: 4.443504
+  type: 'test'
+  ...
+# Subtest: element position, size and typography mutate through commands
+ok 7 - element position, size and typography mutate through commands
+  ---
+  duration_ms: 0.373041
+  type: 'test'
+  ...
+# Subtest: ProjectStore undo/redo preserves command history
+ok 8 - ProjectStore undo/redo preserves command history
+  ---
+  duration_ms: 0.800072
+  type: 'test'
+  ...
+# Subtest: continuous move collapses to a single undo checkpoint
+ok 9 - continuous move collapses to a single undo checkpoint
+  ---
+  duration_ms: 0.281486
+  type: 'test'
+  ...
+# Subtest: snapMovingRect aligns to canvas center without mutating project state
+ok 10 - snapMovingRect aligns to canvas center without mutating project state
+  ---
+  duration_ms: 0.739442
+  type: 'test'
+  ...
+# Subtest: snapMovingRect aligns edges with another element
+ok 11 - snapMovingRect aligns edges with another element
+  ---
+  duration_ms: 0.161669
+  type: 'test'
+  ...
+# Subtest: batch command is one logical undo checkpoint
+ok 12 - batch command is one logical undo checkpoint
+  ---
+  duration_ms: 0.48078
+  type: 'test'
+  ...
+# Subtest: portable slide remaps slide, element and asset ids safely
+ok 13 - portable slide remaps slide, element and asset ids safely
+  ---
+  duration_ms: 0.962652
+  type: 'test'
+  ...
+# Subtest: mergeProjectsAsNew preserves requested project and slide order
+ok 14 - mergeProjectsAsNew preserves requested project and slide order
+  ---
+  duration_ms: 1.315873
+  type: 'test'
+  ...
+# Subtest: video and audio settings remain command-driven
+ok 15 - video and audio settings remain command-driven
+  ---
+  duration_ms: 0.840612
+  type: 'test'
+  ...
+# Subtest: voice-over and media backgrounds are preserved in portable slides
+ok 16 - voice-over and media backgrounds are preserved in portable slides
+  ---
+  duration_ms: 0.407272
+  type: 'test'
+  ...
+# Subtest: dynamic bullet points add, edit and remove through commands
+ok 17 - dynamic bullet points add, edit and remove through commands
+  ---
+  duration_ms: 0.377618
+  type: 'test'
+  ...
+# Subtest: question choices remain structured and correct answer follows edits
+ok 18 - question choices remain structured and correct answer follows edits
+  ---
+  duration_ms: 0.437006
+  type: 'test'
+  ...
+# Subtest: comparison rich element survives portable copy with structured columns
+ok 19 - comparison rich element survives portable copy with structured columns
+  ---
+  duration_ms: 0.410336
+  type: 'test'
+  ...
+# Subtest: element animation timing is stored through the command system
+ok 20 - element animation timing is stored through the command system
+  ---
+  duration_ms: 0.197902
+  type: 'test'
+  ...
+# Subtest: slide duration and transition remain command-driven and survive portable copy
+ok 21 - slide duration and transition remain command-driven and survive portable copy
+  ---
+  duration_ms: 0.199615
+  type: 'test'
+  ...
+# Subtest: media playback start on the slide is independent from clip in point
+ok 22 - media playback start on the slide is independent from clip in point
+  ---
+  duration_ms: 0.215378
+  type: 'test'
+  ...
+# Subtest: smart layout returns command-driven geometry without changing content
+ok 23 - smart layout returns command-driven geometry without changing content
+  ---
+  duration_ms: 0.610341
+  type: 'test'
+  ...
+# Subtest: all Phase 5 slide templates create ordinary editable slide objects
+ok 24 - all Phase 5 slide templates create ordinary editable slide objects
+  ---
+  duration_ms: 0.488983
+  type: 'test'
+  ...
+# Subtest: question template keeps question data structured
+ok 25 - question template keeps question data structured
+  ---
+  duration_ms: 0.112997
+  type: 'test'
+  ...
+# Subtest: history DNA step arrays are detected without needing DOM layout
+ok 26 - history DNA step arrays are detected without needing DOM layout
+  ---
+  duration_ms: 0.219425
+  type: 'test'
+  ...
+# Subtest: Phase 6 ZIP reader opens UTF-8 stored package entries
+ok 27 - Phase 6 ZIP reader opens UTF-8 stored package entries
+  ---
+  duration_ms: 0.512026
+  type: 'test'
+  ...
+# Subtest: Phase 6 ZIP paths resolve module-local and shared assets safely
+ok 28 - Phase 6 ZIP paths resolve module-local and shared assets safely
+  ---
+  duration_ms: 0.353362
+  type: 'test'
+  ...
+# Subtest: Phase 7 fidelity scoring distinguishes strong static DNA from dynamic reconstruction
+ok 29 - Phase 7 fidelity scoring distinguishes strong static DNA from dynamic reconstruction
+  ---
+  duration_ms: 0.942553
+  type: 'test'
+  ...
+# Subtest: Phase 7 fidelity/reference metadata survives portable slide materialization
+ok 30 - Phase 7 fidelity/reference metadata survives portable slide materialization
+  ---
+  duration_ms: 0.31782
+  type: 'test'
+  ...
+# Subtest: Phase 8 grouping persists through command-driven project state
+ok 31 - Phase 8 grouping persists through command-driven project state
+  ---
+  duration_ms: 0.51416
+  type: 'test'
+  ...
+# Subtest: Phase 8 align commands align multiple selected elements without changing size
+ok 32 - Phase 8 align commands align multiple selected elements without changing size
+  ---
+  duration_ms: 0.364509
+  type: 'test'
+  ...
+# Subtest: Phase 8 distribute commands create even center spacing
+ok 33 - Phase 8 distribute commands create even center spacing
+  ---
+  duration_ms: 0.396666
+  type: 'test'
+  ...
+# Subtest: content intelligence recognizes Arabic lesson structure
+ok 34 - content intelligence recognizes Arabic lesson structure
+  ---
+  duration_ms: 1.759789
+  type: 'test'
+  ...
+# Subtest: lesson storyboard changes density without changing source blocks
+ok 35 - lesson storyboard changes density without changing source blocks
+  ---
+  duration_ms: 0.950414
+  type: 'test'
+  ...
+# Subtest: lesson builder produces command batch with provenance and section
+ok 36 - lesson builder produces command batch with provenance and section
+  ---
+  duration_ms: 0.867221
+  type: 'test'
+  ...
+# Subtest: Phase 10+ new projects use the current stable ECS schema contract
+ok 37 - Phase 10+ new projects use the current stable ECS schema contract
+  ---
+  duration_ms: 0.082502
+  type: 'test'
+  ...
+# Subtest: Phase 10 migrates ECS schema v1 projects without dropping slides
+ok 38 - Phase 10 migrates ECS schema v1 projects without dropping slides
+  ---
+  duration_ms: 0.432709
+  type: 'test'
+  ...
+# Subtest: Phase 10 project format rejects unknown future schemas explicitly
+ok 39 - Phase 10 project format rejects unknown future schemas explicitly
+  ---
+  duration_ms: 0.313333
+  type: 'test'
+  ...
+# Subtest: Phase 10 serialized projects round-trip through the migration boundary
+ok 40 - Phase 10 serialized projects round-trip through the migration boundary
+  ---
+  duration_ms: 0.268967
+  type: 'test'
+  ...
+# Subtest: Phase 10 asset manager reports used, unused and missing references
+ok 41 - Phase 10 asset manager reports used, unused and missing references
+  ---
+  duration_ms: 0.536312
+  type: 'test'
+  ...
+# Subtest: Phase 10 unused asset cleanup is command-driven and undoable
+ok 42 - Phase 10 unused asset cleanup is command-driven and undoable
+  ---
+  duration_ms: 0.29764
+  type: 'test'
+  ...
+# Subtest: Phase 10 health check detects broken media, overflow and timing problems
+ok 43 - Phase 10 health check detects broken media, overflow and timing problems
+  ---
+  duration_ms: 0.553217
+  type: 'test'
+  ...
+# Subtest: Phase 11 schema v2 migrates to v3 with non-destructive media defaults
+ok 44 - Phase 11 schema v2 migrates to v3 with non-destructive media defaults
+  ---
+  duration_ms: 0.24343
+  type: 'test'
+  ...
+# Subtest: Phase 11 media fades and audio roles are command-driven
+ok 45 - Phase 11 media fades and audio roles are command-driven
+  ---
+  duration_ms: 0.332421
+  type: 'test'
+  ...
+# Subtest: Phase 11 media envelope helpers validate trim and calculate gain
+ok 46 - Phase 11 media envelope helpers validate trim and calculate gain
+  ---
+  duration_ms: 0.214387
+  type: 'test'
+  ...
+# Subtest: Phase 11 waveform downsampling stays normalized and bounded
+ok 47 - Phase 11 waveform downsampling stays normalized and bounded
+  ---
+  duration_ms: 0.214447
+  type: 'test'
+  ...
+# Subtest: Phase 11 health check warns on invalid trim/fade envelopes
+ok 48 - Phase 11 health check warns on invalid trim/fade envelopes
+  ---
+  duration_ms: 0.177082
+  type: 'test'
+  ...
+# Subtest: Phase 12 schema v3 migrates to v4 with masters and component collections
+ok 49 - Phase 12 schema v3 migrates to v4 with masters and component collections
+  ---
+  duration_ms: 0.161568
+  type: 'test'
+  ...
+# Subtest: Phase 12 master resolution respects slide then section then project default
+ok 50 - Phase 12 master resolution respects slide then section then project default
+  ---
+  duration_ms: 0.470595
+  type: 'test'
+  ...
+# Subtest: Phase 12 master commands are persistent and usage-aware
+ok 51 - Phase 12 master commands are persistent and usage-aware
+  ---
+  duration_ms: 0.342806
+  type: 'test'
+  ...
+# Subtest: Phase 12 reusable component captures media and instantiates safely
+ok 52 - Phase 12 reusable component captures media and instantiates safely
+  ---
+  duration_ms: 0.536673
+  type: 'test'
+  ...
+# Subtest: Phase 12 component export/import remains portable
+ok 53 - Phase 12 component export/import remains portable
+  ---
+  duration_ms: 0.224231
+  type: 'test'
+  ...
+# Subtest: Phase 12 theme application can restyle existing project through one command
+ok 54 - Phase 12 theme application can restyle existing project through one command
+  ---
+  duration_ms: 0.258382
+  type: 'test'
+  ...
+# Subtest: Phase 12 portable slides carry their resolved master across projects
+ok 55 - Phase 12 portable slides carry their resolved master across projects
+  ---
+  duration_ms: 0.37295
+  type: 'test'
+  ...
+# Subtest: Phase 13 command manifest exposes the complete atomic command surface
+ok 56 - Phase 13 command manifest exposes the complete atomic command surface
+  ---
+  duration_ms: 0.261286
+  type: 'test'
+  ...
+# Subtest: Phase 13 valid command plan dry-runs before apply
+ok 57 - Phase 13 valid command plan dry-runs before apply
+  ---
+  duration_ms: 0.96804
+  type: 'test'
+  ...
+# Subtest: Phase 13 stale plan protection rejects a changed project
+ok 58 - Phase 13 stale plan protection rejects a changed project
+  ---
+  duration_ms: 1.025145
+  type: 'test'
+  ...
+# Subtest: Phase 13 rejects unsupported command types from external JSON
+ok 59 - Phase 13 rejects unsupported command types from external JSON
+  ---
+  duration_ms: 0.418739
+  type: 'test'
+  ...
+# Subtest: Phase 13 catches referential/type errors during sequential dry-run
+ok 60 - Phase 13 catches referential/type errors during sequential dry-run
+  ---
+  duration_ms: 0.425288
+  type: 'test'
+  ...
+# Subtest: Phase 13 classifies destructive plans and exposes AI context with exact IDs
+ok 61 - Phase 13 classifies destructive plans and exposes AI context with exact IDs
+  ---
+  duration_ms: 0.523824
+  type: 'test'
+  ...
+# Subtest: Phase 13 runtime shape validation blocks type-confused JSON before reducer execution
+ok 62 - Phase 13 runtime shape validation blocks type-confused JSON before reducer execution
+  ---
+  duration_ms: 1.092373
+  type: 'test'
+  ...
+# Subtest: Phase 13 rejects malformed object payloads and unknown element kinds
+ok 63 - Phase 13 rejects malformed object payloads and unknown element kinds
+  ---
+  duration_ms: 0.452178
+  type: 'test'
+  ...
+# Subtest: Phase 14 copilot manifest keeps review-first safety contract
+ok 64 - Phase 14 copilot manifest keeps review-first safety contract
+  ---
+  duration_ms: 0.123362
+  type: 'test'
+  ...
+# Subtest: Phase 14 local copilot turns a compound Arabic request into a valid command plan
+ok 65 - Phase 14 local copilot turns a compound Arabic request into a valid command plan
+  ---
+  duration_ms: 4.72535
+  type: 'test'
+  ...
+# Subtest: Phase 14 selection-to-comparison is explicit and reviewed as destructive
+ok 66 - Phase 14 selection-to-comparison is explicit and reviewed as destructive
+  ---
+  duration_ms: 1.435291
+  type: 'test'
+  ...
+# Subtest: Phase 14 local copilot creates a portable default footer master
+ok 67 - Phase 14 local copilot creates a portable default footer master
+  ---
+  duration_ms: 0.559356
+  type: 'test'
+  ...
+# Subtest: Phase 14 unsupported local intent is surfaced instead of guessed
+ok 68 - Phase 14 unsupported local intent is surfaced instead of guessed
+  ---
+  duration_ms: 0.165554
+  type: 'test'
+  ...
+# Subtest: Phase 14 generated plans still inherit stale-plan protection
+ok 69 - Phase 14 generated plans still inherit stale-plan protection
+  ---
+  duration_ms: 0.937605
+  type: 'test'
+  ...
+# Subtest: Phase 14 selected text formatting only targets the selected text
+ok 70 - Phase 14 selected text formatting only targets the selected text
+  ---
+  duration_ms: 0.452589
+  type: 'test'
+  ...
+# Subtest: Phase 15 ZIP reader repairs valid UTF-8 names even when the UTF-8 flag is missing
+ok 71 - Phase 15 ZIP reader repairs valid UTF-8 names even when the UTF-8 flag is missing
+  ---
+  duration_ms: 0.245503
+  type: 'test'
+  ...
+# Subtest: Phase 15 exact reference materializes project-level asset tokens without duplicating stored media
+ok 72 - Phase 15 exact reference materializes project-level asset tokens without duplicating stored media
+  ---
+  duration_ms: 0.337008
+  type: 'test'
+  ...
+# Subtest: Phase 15 preserve-original-layout metadata survives portable slide copy
+ok 73 - Phase 15 preserve-original-layout metadata survives portable slide copy
+  ---
+  duration_ms: 0.191583
+  type: 'test'
+  ...
+# Subtest: Phase 15.2 hybrid DNA uses fast path for known screen decks
+ok 74 - Phase 15.2 hybrid DNA uses fast path for known screen decks
+  ---
+  duration_ms: 0.528551
+  type: 'test'
+  ...
+# Subtest: Phase 15.2 hybrid DNA expands to common slide variants before deep fallback
+ok 75 - Phase 15.2 hybrid DNA expands to common slide variants before deep fallback
+  ---
+  duration_ms: 0.468251
+  type: 'test'
+  ...
+# Subtest: Phase 15.2 hybrid DNA falls back to deep exact analysis instead of rejecting unknown HTML
+ok 76 - Phase 15.2 hybrid DNA falls back to deep exact analysis instead of rejecting unknown HTML
+  ---
+  duration_ms: 0.421703
+  type: 'test'
+  ...
+# Subtest: Phase 15.3 exact legacy edits are stored as non-destructive patches
+ok 77 - Phase 15.3 exact legacy edits are stored as non-destructive patches
+  ---
+  duration_ms: 0.245382
+  type: 'test'
+  ...
+# Subtest: Phase 15.3 schema v4 migrates to v5 and initializes patch collections
+ok 78 - Phase 15.3 schema v4 migrates to v5 and initializes patch collections
+  ---
+  duration_ms: 0.273053
+  type: 'test'
+  ...
+# Subtest: Phase 15.3 portable exact slides carry replacement assets and remap patch references
+ok 79 - Phase 15.3 portable exact slides carry replacement assets and remap patch references
+  ---
+  duration_ms: 0.365019
+  type: 'test'
+  ...
+# Subtest: Phase 15.3 command API rejects malformed legacy patch payloads
+ok 80 - Phase 15.3 command API rejects malformed legacy patch payloads
+  ---
+  duration_ms: 0.246384
+  type: 'test'
+  ...
+# Subtest: Phase 15.3 asset manager keeps image replacements referenced by exact patches
+ok 81 - Phase 15.3 asset manager keeps image replacements referenced by exact patches
+  ---
+  duration_ms: 0.197172
+  type: 'test'
+  ...
+# Subtest: desktop bridge validates the native protocol before trusting runtime data
+ok 82 - desktop bridge validates the native protocol before trusting runtime data
+  ---
+  duration_ms: 0.149161
+  type: 'test'
+  ...
+# Subtest: desktop bridge exposes native secured-container capabilities
+ok 83 - desktop bridge exposes native secured-container capabilities
+  ---
+  duration_ms: 0.11477
+  type: 'test'
+  ...
+# Subtest: native-backed exact assets materialize runtime URLs without requiring embedded Base64
+ok 84 - native-backed exact assets materialize runtime URLs without requiring embedded Base64
+  ---
+  duration_ms: 0.107559
+  type: 'test'
+  ...
+# Subtest: desktop native file commands stay behind grants and keep unfinished security capabilities disabled
+ok 85 - desktop native file commands stay behind grants and keep unfinished security capabilities disabled
+  ---
+  duration_ms: 0.297599
+  type: 'test'
+  ...
+# Subtest: desktop security bridge keeps license verification in native commands
+ok 86 - desktop security bridge keeps license verification in native commands
+  ---
+  duration_ms: 0.212344
+  type: 'test'
+  ...
+# Subtest: desktop security activation sends only the license code to native core
+ok 87 - desktop security activation sends only the license code to native core
+  ---
+  duration_ms: 0.148199
+  type: 'test'
+  ...
+# Subtest: desktop security capability union rejects invalid values at TypeScript boundary by contract
+ok 88 - desktop security capability union rejects invalid values at TypeScript boundary by contract
+  ---
+  duration_ms: 0.515301
+  type: 'test'
+  ...
+# Subtest: secured desktop bridge opens encrypted ECS projects only through native core
+ok 89 - secured desktop bridge opens encrypted ECS projects only through native core
+  ---
+  duration_ms: 0.194537
+  type: 'test'
+  ...
+# Subtest: secured desktop bridge saves project through native core and keeps the grant for later saves
+ok 90 - secured desktop bridge saves project through native core and keeps the grant for later saves
+  ---
+  duration_ms: 0.233054
+  type: 'test'
+  ...
+# Subtest: published show compiler strips editor-only data and flattens runtime dependencies
+ok 91 - published show compiler strips editor-only data and flattens runtime dependencies
+  ---
+  duration_ms: 0.570182
+  type: 'test'
+  ...
+# Subtest: published show preserves exact legacy runtime and patches without fidelity diagnostics
+ok 92 - published show preserves exact legacy runtime and patches without fidelity diagnostics
+  ---
+  duration_ms: 0.328825
+  type: 'test'
+  ...
+# Subtest: published show includes only assets required by runtime
+ok 93 - published show includes only assets required by runtime
+  ---
+  duration_ms: 0.420361
+  type: 'test'
+  ...
+# Subtest: published show serialization round-trips through runtime parser
+ok 94 - published show serialization round-trips through runtime parser
+  ---
+  duration_ms: 0.219274
+  type: 'test'
+  ...
+# Subtest: Phase 18 history grouping preserves every click state under one slide
+ok 95 - Phase 18 history grouping preserves every click state under one slide
+  ---
+  duration_ms: 0.204882
+  type: 'test'
+  ...
+# Subtest: Phase 18 state-scoped legacy patches do not leak into neighboring click states
+ok 96 - Phase 18 state-scoped legacy patches do not leak into neighboring click states
+  ---
+  duration_ms: 0.353231
+  type: 'test'
+  ...
+# Subtest: Phase 18 published shows retain compact interaction states and their required source asset
+ok 97 - Phase 18 published shows retain compact interaction states and their required source asset
+  ---
+  duration_ms: 0.301025
+  type: 'test'
+  ...
+# Subtest: Phase 18 portable slides carry and remap interaction-only assets
+ok 98 - Phase 18 portable slides carry and remap interaction-only assets
+  ---
+  duration_ms: 0.31832
+  type: 'test'
+  ...
+# Subtest: Phase 18 asset cleanup protects media referenced only by interaction templates
+ok 99 - Phase 18 asset cleanup protects media referenced only by interaction templates
+  ---
+  duration_ms: 0.248537
+  type: 'test'
+  ...
+# Subtest: Phase 18 interaction timing command supports click, with/after previous and automatic delay
+ok 100 - Phase 18 interaction timing command supports click, with/after previous and automatic delay
+  ---
+  duration_ms: 0.285121
+  type: 'test'
+  ...
+# Subtest: Phase 18B legacy runtime signal detection identifies script-driven interactions
+ok 101 - Phase 18B legacy runtime signal detection identifies script-driven interactions
+  ---
+  duration_ms: 0.488662
+  type: 'test'
+  ...
+# Subtest: Phase 18B published shows include assets referenced only by captured interaction DOM
+ok 102 - Phase 18B published shows include assets referenced only by captured interaction DOM
+  ---
+  duration_ms: 0.415163
+  type: 'test'
+  ...
+# Subtest: Phase 18B portable slides remap captured DOM and authoring capture source assets
+ok 103 - Phase 18B portable slides remap captured DOM and authoring capture source assets
+  ---
+  duration_ms: 0.245603
+  type: 'test'
+  ...
+# Subtest: Phase 18B captured interaction replacement is atomic through the command reducer
+ok 104 - Phase 18B captured interaction replacement is atomic through the command reducer
+  ---
+  duration_ms: 0.156011
+  type: 'test'
+  ...
+# Subtest: Phase 18B capture sanitization strips executable markup even outside a browser DOM
+ok 105 - Phase 18B capture sanitization strips executable markup even outside a browser DOM
+  ---
+  duration_ms: 1.134707
+  type: 'test'
+  ...
+# Subtest: Phase 19 scene assistant parses a multi-line native scene scenario into one reviewable plan
+ok 106 - Phase 19 scene assistant parses a multi-line native scene scenario into one reviewable plan
+  ---
+  duration_ms: 1.430523
+  type: 'test'
+  ...
+# Subtest: Phase 19 locks preserve content and design while allowing interaction changes
+ok 107 - Phase 19 locks preserve content and design while allowing interaction changes
+  ---
+  duration_ms: 0.633076
+  type: 'test'
+  ...
+# Subtest: Phase 19 exact legacy selected-node scenario emits state-aware patches and reveal assignment
+ok 108 - Phase 19 exact legacy selected-node scenario emits state-aware patches and reveal assignment
+  ---
+  duration_ms: 1.076671
+  type: 'test'
+  ...
+# Subtest: Phase 19 assistant can edit the current interaction-state trigger without guessing DOM changes
+ok 109 - Phase 19 assistant can edit the current interaction-state trigger without guessing DOM changes
+  ---
+  duration_ms: 0.544124
+  type: 'test'
+  ...
+# Subtest: Phase 19 explain-scene is read-only and produces no command plan
+ok 110 - Phase 19 explain-scene is read-only and produces no command plan
+  ---
+  duration_ms: 0.249458
+  type: 'test'
+  ...
+# Subtest: Phase 19 native title scenario can create a reviewable background shape with independent text color
+ok 111 - Phase 19 native title scenario can create a reviewable background shape with independent text color
+  ---
+  duration_ms: 0.632083
+  type: 'test'
+  ...
+# Subtest: Phase 19 locks also block exact legacy text/style patches at the final command gate
+ok 112 - Phase 19 locks also block exact legacy text/style patches at the final command gate
+  ---
+  duration_ms: 0.357678
+  type: 'test'
+  ...
+# Subtest: Phase 20 Lesson Director keeps complete source coverage
+ok 113 - Phase 20 Lesson Director keeps complete source coverage
+  ---
+  duration_ms: 1.849522
+  type: 'test'
+  ...
+# Subtest: Phase 20 recognizes division content as branch-map recipe
+ok 114 - Phase 20 recognizes division content as branch-map recipe
+  ---
+  duration_ms: 0.56233
+  type: 'test'
+  ...
+# Subtest: Phase 20 guided clicks group teaching items instead of forcing one click per DOM item
+ok 115 - Phase 20 guided clicks group teaching items instead of forcing one click per DOM item
+  ---
+  duration_ms: 0.295426
+  type: 'test'
+  ...
+# Subtest: Phase 20 generated point scenes use independently editable reveal elements
+ok 116 - Phase 20 generated point scenes use independently editable reveal elements
+  ---
+  duration_ms: 0.672133
+  type: 'test'
+  ...
+# Subtest: Phase 20 deleting storyboard content updates coverage and protects Must Keep
+ok 117 - Phase 20 deleting storyboard content updates coverage and protects Must Keep
+  ---
+  duration_ms: 0.377447
+  type: 'test'
+  ...
+# Subtest: Phase 20 Constraint Layout keeps generated recipe rectangles inside the lesson canvas
+ok 118 - Phase 20 Constraint Layout keeps generated recipe rectangles inside the lesson canvas
+  ---
+  duration_ms: 0.518005
+  type: 'test'
+  ...
+# Subtest: Phase 20 DOCX ingestion extracts paragraphs and list items locally
+ok 119 - Phase 20 DOCX ingestion extracts paragraphs and list items locally
+  ---
+  duration_ms: 1.758948
+  type: 'test'
+  ...
+# Subtest: Phase 20 Arabic director brief overrides deterministic planning controls
+ok 120 - Phase 20 Arabic director brief overrides deterministic planning controls
+  ---
+  duration_ms: 0.184132
+  type: 'test'
+  ...
+# Subtest: Phase 20 guided reveal groups compile into shared reveal orders
+ok 121 - Phase 20 guided reveal groups compile into shared reveal orders
+  ---
+  duration_ms: 0.605244
+  type: 'test'
+  ...
+1..121
+# tests 121
+# suites 0
+# pass 121
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 166.10174
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix container:test
+> node --test tests/container-security.test.mjs
+
+TAP version 13
+# Subtest: ECS container is binary, encrypted and round-trips
+ok 1 - ECS container is binary, encrypted and round-trips
+  ---
+  duration_ms: 1.563941
+  type: 'test'
+  ...
+# Subtest: changing extension is irrelevant because format is magic-based
+ok 2 - changing extension is irrelevant because format is magic-based
+  ---
+  duration_ms: 0.353222
+  type: 'test'
+  ...
+# Subtest: wrong content key cannot open ECS container
+ok 3 - wrong content key cannot open ECS container
+  ---
+  duration_ms: 0.593947
+  type: 'test'
+  ...
+# Subtest: single-byte tampering is detected by authenticated encryption
+ok 4 - single-byte tampering is detected by authenticated encryption
+  ---
+  duration_ms: 0.381334
+  type: 'test'
+  ...
+# Subtest: show containers use a distinct authenticated kind
+ok 5 - show containers use a distinct authenticated kind
+  ---
+  duration_ms: 0.53474
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 56.571095
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix license:test
+> node --test license-service/test/*.test.mjs
+
+TAP version 13
+# (node:3394) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: activation issues signed lease and encrypted content capability
+ok 1 - activation issues signed lease and encrypted content capability
+  ---
+  duration_ms: 29.596454
+  type: 'test'
+  ...
+# Subtest: session rotates token and old token immediately stops creating sessions
+ok 2 - session rotates token and old token immediately stops creating sessions
+  ---
+  duration_ms: 13.17913
+  type: 'test'
+  ...
+# Subtest: activating same license on a new device increments generation and replaces old device
+ok 3 - activating same license on a new device increments generation and replaces old device
+  ---
+  duration_ms: 8.522791
+  type: 'test'
+  ...
+# Subtest: expired and revoked licenses cannot activate
+ok 4 - expired and revoked licenses cannot activate
+  ---
+  duration_ms: 12.038094
+  type: 'test'
+  ...
+# Subtest: production handler rejects cleartext HTTP
+ok 5 - production handler rejects cleartext HTTP
+  ---
+  duration_ms: 2.973312
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 149.758863
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix security:check
+> node scripts/check-security-foundation.mjs
+
+PASS  Security protocol v2
+PASS  Session lease max 12h
+PASS  Production server configured at build time
+PASS  Production public key configured at build time
+PASS  Ed25519 verification
+PASS  Nonce replay protection
+PASS  Device-bound lease
+PASS  HTTPS-only licensing client
+PASS  OS credential store for device token
+PASS  Device fingerprint includes OS machine identity
+PASS  Session stays in native memory
+PASS  Release build cannot enable debug bypass
+PASS  Native import requires security capability
+PASS  Unknown capabilities fail closed
+PASS  Encrypted containers enabled
+PASS  Licensing/session capabilities enabled
+PASS  Bridge protocol v5
+PASS  UI only invokes native security commands
+PASS  Rust crypto/network deps declared
+PASS  No production private key marker in client
+
+Security foundation checks: 20/20 PASS
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix security:v2:check
+> node scripts/check-security-v2.mjs
+
+PASS  Security protocol v2
+PASS  Lease prefix v2
+PASS  Session max 12h
+PASS  Production URL and public key build-time only
+PASS  Production HTTPS enforced; HTTP escape is debug-only localhost
+PASS  Ed25519 lease verification
+PASS  Device + nonce replay checks
+PASS  Device token in OS credential store
+PASS  Session content capability is memory-only Zeroizing
+PASS  Content capability envelope uses HKDF + AES-GCM
+PASS  Encrypted project containers enabled
+PASS  ECS container is not ZIP and has custom magic
+PASS  Per-file random key
+PASS  Authenticated encryption detects tamper
+PASS  Atomic write with last-good rollback
+PASS  Open/save commands require native capabilities
+PASS  No raw private key marker in desktop client
+PASS  Debug bypass fails closed in release
+PASS  Service hashes license codes
+PASS  Service hashes and rotates device tokens
+PASS  Service replaces device by generation increment
+PASS  Service signs leases with Ed25519
+PASS  Service content key comes from external secret file
+PASS  No HTTP admin API
+PASS  Rust crypto deps declared
+PASS  Bridge protocol v5
+PASS  No generated server secrets packaged
+
+Security v2 checks: 27/27 PASS
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix teacher:check
+> node scripts/check-teacher-runtime-recovery.mjs
+
+PASS  Bridge protocol v5
+PASS  Teacher runtime capability enabled
+PASS  Encrypted show publish/open native commands registered
+PASS  Show operations require Present capability
+PASS  Runtime-only compiler exists
+PASS  Teacher runtime is mounted in app
+PASS  Exact legacy playback preserved
+PASS  Native recovery commands registered
+PASS  Recovery is encrypted with distinct container kinds
+PASS  Recovery key is device/session derived
+PASS  Recovery journal is append-only and fsyncs
+PASS  Clean baseline does not create false recovery prompt
+PASS  Recovery replays commands rather than plaintext snapshots per edit
+PASS  Desktop recovery avoids IndexedDB path
+PASS  No recovery localStorage
+PASS  Native full save embeds portable native assets then strips cache paths
+PASS  Published show strips waveform metadata
+PASS  Teacher controls include notes/answers/fullscreen
+
+Teacher runtime + recovery checks: 18/18 PASS
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix desktop:check
+> node scripts/check-desktop-foundation.mjs
+
+Desktop native-I/O contract: PASS
+
+> educational-content-studio@1.15.1-legacy-screen-click-states-hotfix native:check
+> node scripts/check-native-io.mjs
+
+Native filesystem + ZIP static contract: PASS

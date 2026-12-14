@@ -1,0 +1,43 @@
+ECS Desktop Native I/O Validation
+================================
+Version: 1.9.0-desktop-native-io
+Bridge protocol: 2
+Project schema: 5
+
+TypeScript typecheck: PASS
+TypeScript build: PASS
+Desktop static contract: PASS
+Native I/O static contract: PASS
+Full Web/Core regression: 80 / 80 PASS
+Failures: 0
+
+Real package baseline A:
+- 68.26 MB
+- 59 files
+- 9 HTML
+- 8 modules
+- compression: Store (0)
+- unsupported compression: 0
+
+Real package baseline B:
+- 139.10 MB
+- 172 files
+- 8 HTML
+- 7 modules
+- compression: Deflate (8)
+- unsupported compression: 0
+- UTF-8 unflagged Arabic names observed: 7
+
+Native implementation:
+- user-selected file grant boundary
+- ZIP central directory indexed in Rust
+- per-entry text reads
+- binary entry materialization to app-local-data cache
+- zip-slip path rejection
+- WebView runtime asset URL bridge
+- native filesystem capability: ON
+- native ZIP capability: ON
+- encrypted containers: OFF
+- licensing: OFF
+
+Rust/Tauri executable compilation: NOT RUN in this environment (Cargo/Rust toolchain unavailable).

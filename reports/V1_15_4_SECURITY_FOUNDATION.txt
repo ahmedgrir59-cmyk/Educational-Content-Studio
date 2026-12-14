@@ -1,0 +1,22 @@
+PASS  Security protocol v2
+PASS  Session lease max 12h
+PASS  Production server configured at build time
+PASS  Production public key configured at build time
+PASS  Ed25519 verification
+PASS  Nonce replay protection
+PASS  Device-bound lease
+PASS  HTTPS-only licensing client
+PASS  OS credential store for device token
+PASS  Device fingerprint includes OS machine identity
+PASS  Session stays in native memory
+PASS  Release build cannot enable debug bypass
+PASS  Native import requires security capability
+PASS  Unknown capabilities fail closed
+PASS  Encrypted containers enabled
+PASS  Licensing/session capabilities enabled
+PASS  Bridge protocol v5
+PASS  UI only invokes native security commands
+PASS  Rust crypto/network deps declared
+PASS  No production private key marker in client
+
+Security foundation checks: 20/20 PASS

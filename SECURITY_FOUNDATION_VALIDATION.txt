@@ -1,0 +1,36 @@
+ECS Native Security Core + Licensing Session Foundation
+Version: 1.10.0-desktop-security-foundation
+Date: 2026-09-10
+
+WEB / TYPESCRIPT
+- TypeScript build: PASS
+- Full regression: 83 / 83 PASS
+- Failures: 0
+- Source maps in dist: 0
+
+NATIVE SECURITY STATIC CONTRACT
+- Security checks: 20 / 20 PASS
+- Security protocol: v1
+- Desktop bridge protocol: v3
+- Project schema: v5 (unchanged)
+- Lease verifier: Ed25519
+- License transport: Rust HTTPS-only client
+- Max accepted Session Lease: 12 hours (+ small clock skew)
+- Device binding: machine identity + install identity -> SHA-256
+- Device token storage: OS credential store
+- Session persistence: memory only
+- Nonce replay binding: PASS
+- Release debug bypass: compile-time disabled
+- Native import guarded by capability: PASS
+- Production private key marker in client: NONE
+- Encrypted ECS containers: NOT IMPLEMENTED / capability remains OFF
+
+DIST RUNTIME
+- /web/ : 200
+- /src/editor/main.js : 200
+- /src/desktop/security.js : 200
+- /src/desktop/securityGate.js : 200
+- /web/styles.css : 200
+
+IMPORTANT VALIDATION LIMIT
+Rust/Cargo is not installed in the current build environment. Therefore no claim is made that the Rust/Tauri Windows executable compiled here. Rust source and contracts were statically validated; real Rust compilation, HTTPS integration, activation/replacement behavior, and Release executable validation require a Windows Rust/Cargo environment plus the license service.

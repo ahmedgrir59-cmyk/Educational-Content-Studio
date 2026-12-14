@@ -1,0 +1,59 @@
+Educational Content Studio — Phase 20 Lesson Director / Smart Scenario Builder V2
+Validation summary
+Date: 2026-09-10
+
+Version: 1.15.0-lesson-director-v2
+Project Schema: v5
+Desktop Bridge: v5
+Security Protocol: v2
+Container Format: v1
+Command API: 105 commands
+
+PHASE 20 IMPLEMENTATION
+- Lesson-level Director runs after the existing semantic Blueprint instead of selecting each slide layout in isolation.
+- Coverage Ledger maps retained source blocks to storyboard cards and marks covered/uncovered/duplicate source coverage.
+- Uncovered Must Keep content blocks prevent Build until coverage is restored.
+- Storyboard cards contain Visual Recipe, primary focus, reveal strategy/groups and Media Intent.
+- Visual diversity can be low/balanced/high and penalizes repeated adjacent recipes at lesson level.
+- Reveal planning can be mostly-static, guided grouped clicks or progressive one-item-per-click.
+- Clicks are planned as teaching units; guided mode can reveal multiple related items in one click.
+- Deterministic Arabic Director Brief maps supported natural instructions to planning controls and displays what was understood before build.
+- Constraint Layout Engine owns generated coordinates for grid/stack/media-split/branch compositions; the Director declares intent rather than raw X/Y geometry.
+- Generated point/card scenes use independent editable elements with real revealOrder values instead of one monolithic bullet object.
+- Visual Recipe can be overridden per storyboard card without changing the scientific source content.
+- Local TXT/MD/DOCX source ingestion is implemented.
+- PDF source input is conservative best-effort only and refuses unreliable extraction rather than silently corrupting source content.
+- Desktop content analysis/planning/build requires native `content_builder` capability.
+
+FINAL VALIDATION RESULTS
+- Phase 18 preservation static contract: 21/21 PASS
+- Phase 19 preservation static contract: 20/20 PASS
+- Phase 20 static contract: 25/25 PASS
+- TypeScript typecheck: PASS
+- TypeScript build/static copy: PASS
+- Full core regression: 121/121 PASS
+- ECS container security tests: 5/5 PASS
+- License service tests: 5/5 PASS
+- Security foundation checks: 20/20 PASS
+- Security v2 checks: 27/27 PASS
+- Teacher runtime + recovery checks: 18/18 PASS
+- Desktop native-I/O contract: PASS
+- Native filesystem + ZIP static contract: PASS
+- Final preservation run exit code: 0
+- Current security integrity manifests refreshed and direct SHA-256 verification: PASS
+- Package file manifest target: 267 files (PACKAGE_FILE_SHA256.txt itself excluded from its own manifest)
+
+BROWSER UI SMOKE
+- Local preview server returned HTTP 200.
+- Managed Chromium was prevented by organization policy from navigating to the local preview and displayed chrome-error://chromewebdata/.
+- This is recorded as ENVIRONMENT POLICY BLOCKED, not as a product PASS or FAIL.
+- See reports/PHASE20_BROWSER_UI_SMOKE.txt.
+
+INTENTIONAL LIMITS / NOT CLAIMED COMPLETE
+- No Remote Generative AI provider is included; Phase 20 planning is deterministic/local.
+- Arbitrary complex PDF extraction is not production-complete. DOCX/TXT/MD and pasted text are the reliable local source paths in this phase.
+- Media Intent describes what the scene needs; it does not search for or generate external media in this phase.
+- Saving a generated lesson as a reusable learned authoring style profile is not complete.
+- Fine-grained selective section regeneration with full Builder locks is not complete.
+- Rust/Cargo is unavailable in this verification environment, so a real Windows Tauri EXE was not compiled here.
+- Manual visual/interaction acceptance on one of the user’s real lesson files remains a release gate.

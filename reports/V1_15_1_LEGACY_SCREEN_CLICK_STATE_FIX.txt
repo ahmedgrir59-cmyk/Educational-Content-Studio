@@ -1,0 +1,13 @@
+Regression: multi-screen Legacy `.screen` decks showed primary slides but omitted nested click states.
+Root cause: `.reveal` count was converted only to animation metadata; `legacyInteraction` was never assigned on this branch.
+Fix paths:
+- src/import/legacyStandalone.ts
+- src/core/legacyCapture.ts
+- src/import/packageImporter.ts
+- src/editor/main.ts
+- web/styles.css
+- scripts/check-phase18.mjs
+
+Expected UI after REIMPORT:
+- deterministic `.reveal`: nested Base / Click 1 / Click 2 ... rows appear under the active primary slide.
+- custom JS only: visible `التفاعل يحتاج التقاط` CTA appears under the slide.

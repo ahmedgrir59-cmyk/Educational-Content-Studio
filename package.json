@@ -1,0 +1,40 @@
+{
+  "name": "educational-content-studio",
+  "version": "1.15.5-release-blockers-memory-architecture",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc && node scripts/copy-static.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "serve": "node scripts/serve.mjs",
+    "desktop:check": "node scripts/check-desktop-foundation.mjs",
+    "desktop:dev": "tauri dev",
+    "desktop:build": "tauri build",
+    "native:check": "node scripts/check-native-io.mjs",
+    "security:check": "node scripts/check-security-foundation.mjs",
+    "license:test": "node --test license-service/test/*.test.mjs",
+    "container:test": "node --test tests/container-security.test.mjs tests/container-v2-security.test.mjs",
+    "security:v2:check": "node scripts/check-security-v2.mjs",
+    "teacher:check": "node scripts/check-teacher-runtime-recovery.mjs",
+    "phase18:check": "node scripts/check-phase18.mjs",
+    "phase19:check": "node scripts/check-phase19.mjs",
+    "phase20:check": "node scripts/check-phase20.mjs",
+    "v1152:check": "node scripts/check-v1152-editor-ux.mjs",
+    "v1153:check": "node scripts/check-v1153-editor-acceptance-performance.mjs",
+    "v1154:check": "node scripts/check-v1154-legacy-runtime-hotfix.mjs",
+    "v1155:check": "node scripts/check-v1155-release-blockers.mjs",
+    "release:gate": "node scripts/release-gate.mjs",
+    "release:verify": "node scripts/release-verify.mjs",
+    "v1155:stress": "node scripts/check-v1155-strict-stress.mjs"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3",
+    "@tauri-apps/cli": "2.0.0"
+  },
+  "packageManager": "npm@10.9.2",
+  "engines": {
+    "node": ">=22.5 <23",
+    "npm": ">=10 <11"
+  }
+}

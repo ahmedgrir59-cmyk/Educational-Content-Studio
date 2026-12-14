@@ -1,0 +1,29 @@
+PASS  Security protocol v2
+PASS  Lease prefix v2
+PASS  Session max 12h
+PASS  Production URL and public key build-time only
+PASS  Production HTTPS enforced; HTTP escape is debug-only localhost
+PASS  Ed25519 lease verification
+PASS  Device + nonce replay checks
+PASS  Device token in OS credential store
+PASS  Session content capability is memory-only Zeroizing
+PASS  Content capability envelope uses HKDF + AES-GCM
+PASS  Encrypted project containers enabled
+PASS  ECS container is not ZIP and has custom magic
+PASS  Per-file random key
+PASS  Authenticated encryption detects tamper
+PASS  Atomic write with last-good rollback
+PASS  Open/save commands require native capabilities
+PASS  No raw private key marker in desktop client
+PASS  Debug bypass fails closed in release
+PASS  Service hashes license codes
+PASS  Service hashes and rotates device tokens
+PASS  Service replaces device by generation increment
+PASS  Service signs leases with Ed25519
+PASS  Service content key comes from external secret file
+PASS  No HTTP admin API
+PASS  Rust crypto deps declared
+PASS  Bridge protocol v5
+PASS  No generated server secrets packaged
+
+Security v2 checks: 27/27 PASS

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light" />
+  <title>استوديو الدرس</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app"></div>
+  <input id="open-project-input" type="file" accept="application/json,.json,.ecs.json" hidden />
+  <input id="image-input" type="file" accept="image/*" hidden />
+  <input id="video-input" type="file" accept="video/*" hidden />
+  <input id="audio-input" type="file" accept="audio/*" hidden />
+  <input id="bg-image-input" type="file" accept="image/*" hidden />
+  <input id="bg-video-input" type="file" accept="video/*" hidden />
+  <input id="voiceover-input" type="file" accept="audio/*" hidden />
+  <input id="merge-project-input" type="file" accept="application/json,.json,.ecs.json" multiple hidden />
+  <input id="legacy-html-input" type="file" accept="text/html,.html,.htm" hidden />
+  <input id="package-zip-input" type="file" accept="application/zip,.zip" hidden />
+  <input id="lesson-source-input" type="file" accept=".txt,.md,.docx,.pdf,text/plain,text/markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/pdf" hidden />
+  <script type="module" src="../src/editor/main.js"></script>
+  <input id="legacy-replace-image-input" type="file" accept="image/*" hidden />
+  <input id="legacy-replace-media-input" type="file" accept="audio/*,video/*" hidden />
+  <input id="legacy-background-image-input" type="file" accept="image/*" hidden />
+  <input id="component-import-input" type="file" accept=".json,.ecscomp.json,application/json" hidden />
+</body>
+</html>

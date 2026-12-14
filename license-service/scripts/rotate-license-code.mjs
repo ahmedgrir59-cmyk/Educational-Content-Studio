@@ -1,0 +1,2 @@
+import { arg, store, rowToLicense, newLicenseCode, licenseCodeHash } from "./common.mjs";
+const id=arg("id"); if(!id) throw new Error("Use --id=LIC-..."); const code=newLicenseCode(); const db=store(); try { const row=db.rotateCode(id,licenseCodeHash(code)); console.log(JSON.stringify({...rowToLicense(row),licenseCode:code},null,2)); console.log("Old code/device token are invalid now."); } finally { db.close(); }

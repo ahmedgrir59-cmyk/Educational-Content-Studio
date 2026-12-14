@@ -1,0 +1,7 @@
+src-tauri/src/security.rs: OK
+src-tauri/src/container.rs: OK
+src-tauri/src/lib.rs: OK
+license-service/src/app.mjs: OK
+license-service/src/crypto.mjs: OK
+license-service/src/store.mjs: OK
+src/desktop/bridge.ts: OK

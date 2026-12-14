@@ -1,0 +1,23 @@
+Educational Content Studio — Desktop Foundation Validation
+Version: 1.8.0-desktop-foundation
+Project schema: 5
+Desktop bridge protocol: 1
+
+Validated in current environment:
+- TypeScript build: PASS
+- Desktop scaffold static contract: PASS
+- Full TypeScript/Core regression: 78/78 PASS
+- Tauri frontend root generated: PASS
+- Browser runtime assets: checked separately below
+
+Not executable in current container:
+- Rust/Cargo compilation: NOT RUN (Rust toolchain unavailable in this environment)
+- Windows Tauri bundle/.exe: NOT RUN (requires Windows toolchain/WebView2 build environment)
+
+Security-sensitive native capabilities intentionally OFF:
+- nativeFileSystem = false
+- nativeZipImport = false
+- encryptedProjectContainers = false
+- licensing = false
+- sessionEntitlements = false
+- teacherRuntime = false

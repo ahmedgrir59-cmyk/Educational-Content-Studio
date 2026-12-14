@@ -1,0 +1,34 @@
+import { performance } from 'node:perf_hooks';
+import { readFileSync } from 'node:fs';
+import { makeProject } from '../dist/src/core/factory.js';
+import { ProjectStore } from '../dist/src/core/store.js';
+
+const checks=[];const check=(name,ok,detail='')=>{checks.push({name,ok});console.log(`${ok?'PASS':'FAIL'} ${name}${detail?` — ${detail}`:''}`)};
+const text=p=>readFileSync(new URL(`../${p}`,import.meta.url),'utf8');
+const store=text('src/core/store.ts'), editor=text('src/editor/main.ts'), capture=text('src/core/legacyCapture.ts'), fidelity=text('src/import/fidelity.ts'), exact=text('src/import/exactLegacy.ts'), importer=text('src/import/packageImporter.ts'), ops=text('src/core/projectOps.ts'), runtime=text('src/runtime/publishedShow.ts'), types=text('src/core/types.ts');
+check('v1.15.4 hotfix is preserved by current engine',/1\.15\.(?:4|[5-9]|[1-9]\d)/.test(text('src/core/version.ts')));
+check('undo history is scoped',/PartialProjectSnapshot/.test(store)&&/interactionStateEntries/.test(store));
+check('undo/redo has a hard byte budget',/HISTORY_MAX_BYTES=48\*1024\*1024/.test(store)&&/entry\.weightBytes>HISTORY_MAX_BYTES/.test(store));
+check('interaction state history snapshots only touched state',/addInteractionState/.test(store)&&/interactionStateEntries/.test(store));
+check('Web Preview uses baseline + command journal recovery',/recoveryBaseline/.test(editor)&&/recoveryJournal/.test(editor)&&/queueWebRecoveryCommand/.test(editor));
+check('Web Preview no longer schedules full-project autosave per command',!/scheduleWebAutosave/.test(editor));
+check('Exact mode suppresses heuristic native overlays',/legacyNativeOverlayElements/.test(editor)&&/element\.legacyOverlay===true/.test(editor));
+check('Exact standalone keeps sibling placeholders for CSS geometry',/ecs-exact-placeholder/.test(fidelity)&&/visibility="hidden"|style\.visibility="hidden"/.test(fidelity));
+check('capture keeps full runtime and marks requested screen',/ecs-capture-target/.test(capture)&&/Keep the complete legacy runtime DOM/.test(capture));
+check('capture tracks DOM mutation',/MutationObserver/.test(capture));
+check('capture tracks JavaScript-created Audio',/const NativeAudio=window\.Audio/.test(capture));
+check('capture propagates nested iframe state',/ECS_LEGACY_CAPTURE_CHILD/.test(capture)&&/childBodies/.test(capture));
+check('capture stores compact target snapshots',/targetHtml\?: string/.test(capture)&&/capturedTargetHtml\?: string/.test(types));
+check('editor validates capture iframe source',/event\.source!==captureFrame\.contentWindow/.test(editor));
+check('captured voice is promoted to slide voiceOver',/capturedVoiceCandidate/.test(editor)&&/slide\.setVoiceOver/.test(editor));
+check('package importer promotes legacy AUDIO to voiceOver',/node\.tagName==="AUDIO"&&!slide\.voiceOver/.test(importer));
+check('capture-only scripts tokenize local media paths',/JavaScript-created media/.test(exact)&&/assetLiteral/.test(exact));
+check('compact target assets survive portable copy',/capturedTargetHtml/.test(ops));
+check('compact target assets survive show publish',/capturedTargetHtml/.test(runtime));
+check('exact iframe listener binding is idempotent',/ecsEditorEventsBound/.test(editor)&&/ecsEditorFrameBound/.test(editor));
+
+const p=makeProject('legacy stress');const slide=p.slides[0];const chunk='<main>'+('x'.repeat(240_000))+'</main>';slide.source={kind:'legacy-html',legacyInteraction:{version:1,template:{kind:'html',label:'legacy',html:'<main>base</main>',exact:false},initialStateId:'s0',states:[{id:'s0',label:'Base',order:0,trigger:'initial',snapshot:{capturedTargetHtml:chunk}},{id:'s1',label:'Click',order:1,trigger:'click',snapshot:{capturedTargetHtml:chunk+'1'}}]}};
+const s=new ProjectStore(p),t0=performance.now();for(let i=0;i<250;i++)s.dispatch({type:'legacy.interactionStateUpdate',slideId:slide.id,stateId:'s1',trigger:i%2?'click':'auto',delayMs:i,atMs:i*25});const elapsed=performance.now()-t0,diag=s.getHistoryDiagnostics();
+check('250 legacy state commands stay bounded',diag.undoBytes<=48*1024*1024&&diag.undoEntries<=50,`${(diag.undoBytes/1024/1024).toFixed(1)} MB / ${diag.undoEntries} entries`);
+check('legacy command stress remains fast in core',elapsed<5000,`${elapsed.toFixed(1)}ms`);
+const passed=checks.filter(c=>c.ok).length;console.log(`\nv1.15.4 runtime/performance/fidelity: ${passed}/${checks.length} PASS`);if(passed!==checks.length)process.exit(1);

@@ -1,0 +1,36 @@
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { legacyCaptureBridgeScript, ECS_LEGACY_CAPTURE_MESSAGE } from "../dist/src/core/legacyCapture.js";
+
+const channel="browser-capture-v1154";
+const outerBridge=legacyCaptureBridgeScript(channel,false);
+const nestedBridge=legacyCaptureBridgeScript(channel,true);
+const wav="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+const nested=`<!doctype html><html><body><button id="nestedBtn">nested</button><div id="nestedText">N0</div><script>document.getElementById('nestedBtn').onclick=()=>{document.getElementById('nestedText').textContent='N1'}</script><script>${nestedBridge}</script></body></html>`;
+const inner=`<!doctype html><html><body><div class="screen ecs-capture-target active"><button id="btn">next</button><div id="txt">before</div><iframe id="nested"></iframe></div><script>document.getElementById('btn').onclick=()=>{document.getElementById('txt').textContent='after';window.v=new Audio(${JSON.stringify(wav)});window.v.play().catch(()=>{})}</script><script>${outerBridge}</script></body></html>`;
+
+const browser=await chromium.launch({headless:true,executablePath:"/usr/bin/chromium",args:["--no-sandbox","--disable-dev-shm-usage"]});
+const page=await browser.newPage();
+await page.setContent(`<!doctype html><body><iframe id="capture" sandbox="allow-scripts"></iframe><script>window.messages=[];addEventListener('message',e=>{if(e.data?.type===${JSON.stringify(ECS_LEGACY_CAPTURE_MESSAGE)})window.messages.push(e.data)})</script></body>`);
+await page.locator("#capture").evaluate((frame,srcdoc)=>frame.srcdoc=srcdoc,inner);
+const outer=page.frameLocator("#capture");
+await outer.locator("#btn").waitFor({state:"visible"});
+await outer.locator("#nested").evaluate((frame,srcdoc)=>frame.srcdoc=srcdoc,nested);
+const nestedFrame=outer.frameLocator("#nested");
+await nestedFrame.locator("#nestedBtn").waitFor({state:"attached"});
+await page.waitForTimeout(150);
+let messages=await page.evaluate(()=>window.messages);
+assert.ok(messages.length>=1,"initial capture missing");
+const html=m=>String(m.targetHtml||"")+String(m.bodyHtml||"");
+await outer.locator("#btn").click();
+await page.waitForTimeout(450);
+messages=await page.evaluate(()=>window.messages);
+assert.ok(messages.some(m=>html(m).includes("after")),"outer click DOM change not captured");
+assert.ok(messages.some(m=>Array.isArray(m.media)&&m.media.some(x=>x.kind==="audio"&&String(x.src).startsWith("data:audio/wav"))),"JS-created Audio was not captured");
+await nestedFrame.locator("#nestedBtn").click({force:true});
+await page.waitForTimeout(500);
+messages=await page.evaluate(()=>window.messages);
+assert.ok(messages.some(m=>html(m).includes("N1")),"nested iframe click DOM change not propagated to outer capture");
+assert.ok(messages.filter(m=>m.targetHtml).every(m=>!m.bodyHtml),"compact target capture unexpectedly kept full body HTML");
+console.log(JSON.stringify({pass:true,messages:messages.length,reasons:[...new Set(messages.map(m=>m.reason))],mediaCaptured:messages.some(m=>m.media?.length)},null,2));
+await browser.close();

@@ -1,0 +1,10 @@
+import { access, readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+const required=["src-tauri/Cargo.toml","src-tauri/build.rs","src-tauri/src/main.rs","src-tauri/src/lib.rs","src-tauri/tauri.conf.json","src-tauri/capabilities/default.json","src/desktop/bridge.ts"];
+for(const path of required)await access(path);
+const config=JSON.parse(await readFile("src-tauri/tauri.conf.json","utf8"));
+assert.equal(config.productName,"استوديو الدرس");assert.equal(config.app.withGlobalTauri,true);assert.equal(config.build.frontendDist,"../dist");
+const rust=await readFile("src-tauri/src/lib.rs","utf8");
+assert.match(rust,/desktop_runtime_info/);assert.match(rust,/desktop_capabilities/);assert.match(rust,/native_file_system:\s*true/);assert.match(rust,/native_zip_import:\s*true/);assert.match(rust,/encrypted_project_containers:\s*true/);assert.match(rust,/licensing:\s*true/);assert.match(rust,/session_entitlements:\s*true/);
+const bridge=await readFile("src/desktop/bridge.ts","utf8");assert.match(bridge,/DESKTOP_BRIDGE_PROTOCOL_VERSION/);assert.match(bridge,/Desktop bridge mismatch/);
+console.log("Desktop native-I/O contract: PASS");

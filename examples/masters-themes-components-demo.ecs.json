@@ -1,0 +1,299 @@
+{
+  "format": "ecs-project",
+  "schemaVersion": 4,
+  "id": "project-70436b06-f7ad-4144-b194-8f13a46289de",
+  "title": "عرض تجريبي — Masters & Themes",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "aspectRatio": "16:9"
+  },
+  "theme": {
+    "id": "sandstone-history-v1",
+    "name": "Sandstone History",
+    "colors": {
+      "background": "#F8F3E8",
+      "text": "#312A22",
+      "primary": "#8B5E34",
+      "secondary": "#C38D5F",
+      "accent": "#8F3B32",
+      "card": "#FFFDF7"
+    },
+    "typography": {
+      "headingFont": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+      "bodyFont": "Readex Pro, Segoe UI, Tahoma, Arial, sans-serif",
+      "direction": "rtl"
+    }
+  },
+  "slides": [
+    {
+      "id": "slide-0570993f-0596-4240-a5f7-8250cf59811a",
+      "name": "غلاف بهوية مركزية",
+      "background": {
+        "type": "color",
+        "value": "#F8F3E8"
+      },
+      "elements": [
+        {
+          "id": "text-8c4f28a0-b41f-45c0-bb7f-dbe4b1da81fd",
+          "name": "نص",
+          "type": "text",
+          "rect": {
+            "x": 170,
+            "y": 140,
+            "width": 650,
+            "height": 150,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "عرض تجريبي — Masters & Themes",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 54,
+            "fontWeight": 700,
+            "color": "#312A22",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "native"
+      },
+      "masterId": "master-290b70be-1044-418b-9e8d-c470c95b4906",
+      "inheritMasterBackground": true
+    },
+    {
+      "id": "slide-d3aad37f-ae56-4e5f-b990-ac88afe54baa",
+      "name": "شرح مع Component",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-3d94cd18-e6f2-4b15-a4f8-c584ff582ad3",
+          "name": "عنوان رئيسي",
+          "type": "text",
+          "rect": {
+            "x": 130,
+            "y": 90,
+            "width": 1340,
+            "height": 90,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "عنوان القسم",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 52,
+            "fontWeight": 700,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        },
+        {
+          "id": "card-38ea0b7d-8177-4c63-9f5c-04d1094ebe12",
+          "name": "كارت",
+          "type": "card",
+          "rect": {
+            "x": 280,
+            "y": 260,
+            "width": 1040,
+            "height": 330,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "title": "فكرة أساسية",
+          "body": "هذا الكارت محفوظ كمكوّن قابل لإعادة الاستخدام داخل المشروع أو التصدير لمشروع آخر.",
+          "background": "#FFFFFF",
+          "borderColor": "#E4EAF3",
+          "accentColor": "#1D4ED8",
+          "borderRadius": 24,
+          "titleColor": "#172033",
+          "bodyColor": "#475467"
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "native"
+      },
+      "inheritMasterBackground": true
+    }
+  ],
+  "sections": [],
+  "assets": [],
+  "masters": [
+    {
+      "id": "master-290b70be-1044-418b-9e8d-c470c95b4906",
+      "name": "هوية الدرس",
+      "background": {
+        "type": "color",
+        "value": "#F8F3E8"
+      },
+      "elements": [
+        {
+          "id": "master-shape-a9776f34-570d-49af-a9ec-1a245cca8b08",
+          "name": "Master Accent",
+          "type": "shape",
+          "rect": {
+            "x": 120,
+            "y": 804,
+            "width": 1360,
+            "height": 4,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": true,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "shape": "rectangle",
+          "fill": "#8B5E34",
+          "borderColor": "#AFC7F5",
+          "borderWidth": 0,
+          "borderRadius": 99
+        },
+        {
+          "id": "master-text-ff9cfce4-701b-4f7c-a932-97b01c9b5897",
+          "name": "Footer موحد",
+          "type": "text",
+          "rect": {
+            "x": 120,
+            "y": 824,
+            "width": 1360,
+            "height": 38,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": true,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "أ/ اسم المدرس  •  Educational Content Studio",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 18,
+            "fontWeight": 600,
+            "color": "#172033",
+            "align": "center",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        }
+      ],
+      "createdAt": "2026-09-10T04:21:33.526Z",
+      "updatedAt": "2026-09-10T04:21:33.526Z"
+    }
+  ],
+  "components": [
+    {
+      "id": "component-8535cd59-0736-4cbc-828e-406e7aee2032",
+      "name": "كارت الفكرة الأساسية",
+      "category": "content",
+      "elements": [
+        {
+          "id": "card-38ea0b7d-8177-4c63-9f5c-04d1094ebe12",
+          "name": "كارت",
+          "type": "card",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 1040,
+            "height": 330,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 2,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "title": "فكرة أساسية",
+          "body": "هذا الكارت محفوظ كمكوّن قابل لإعادة الاستخدام داخل المشروع أو التصدير لمشروع آخر.",
+          "background": "#FFFFFF",
+          "borderColor": "#E4EAF3",
+          "accentColor": "#1D4ED8",
+          "borderRadius": 24,
+          "titleColor": "#172033",
+          "bodyColor": "#475467"
+        }
+      ],
+      "assets": [],
+      "bounds": {
+        "width": 1040,
+        "height": 330
+      },
+      "createdAt": "2026-09-10T04:21:33.526Z",
+      "updatedAt": "2026-09-10T04:21:33.526Z"
+    }
+  ],
+  "metadata": {
+    "createdAt": "2026-09-10T04:21:33.523Z",
+    "updatedAt": "2026-09-10T04:21:33.527Z",
+    "engineVersion": "1.4.0-phase12-masters-themes-components"
+  },
+  "defaultMasterId": "master-290b70be-1044-418b-9e8d-c470c95b4906"
+}

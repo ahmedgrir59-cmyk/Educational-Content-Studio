@@ -1,0 +1,91 @@
+{
+  "format": "ecs-project",
+  "schemaVersion": 4,
+  "id": "project-78e0b7a2-1610-475a-93a9-a7ece7610070",
+  "title": "Command API Demo",
+  "canvas": {
+    "width": 1600,
+    "height": 900,
+    "aspectRatio": "16:9"
+  },
+  "theme": {
+    "id": "dna-blue-light-v1",
+    "name": "DNA Blue Light",
+    "colors": {
+      "background": "#F7F8FC",
+      "text": "#172033",
+      "primary": "#1D4ED8",
+      "secondary": "#38BDF8",
+      "accent": "#B42345",
+      "card": "#FFFFFF"
+    },
+    "typography": {
+      "headingFont": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+      "bodyFont": "Readex Pro, Segoe UI, Tahoma, Arial, sans-serif",
+      "direction": "rtl"
+    }
+  },
+  "slides": [
+    {
+      "id": "slide-3c72d307-a45a-47eb-84b6-626be70f6433",
+      "name": "الغلاف",
+      "background": {
+        "type": "color",
+        "value": "#F7F8FC"
+      },
+      "elements": [
+        {
+          "id": "text-06b70620-a3e8-4f11-b91a-0ca40929fcd6",
+          "name": "نص",
+          "type": "text",
+          "rect": {
+            "x": 170,
+            "y": 140,
+            "width": 650,
+            "height": 150,
+            "rotation": 0
+          },
+          "opacity": 1,
+          "visible": true,
+          "locked": false,
+          "zIndex": 1,
+          "animation": {
+            "enabled": false,
+            "entrance": "fadeIn",
+            "delayMs": 0,
+            "durationMs": 600,
+            "revealOrder": 0
+          },
+          "text": "Command API Demo",
+          "style": {
+            "fontFamily": "Alexandria, Segoe UI, Tahoma, Arial, sans-serif",
+            "fontSize": 54,
+            "fontWeight": 700,
+            "color": "#172033",
+            "align": "right",
+            "lineHeight": 1.35,
+            "letterSpacing": 0,
+            "direction": "rtl"
+          }
+        }
+      ],
+      "durationMs": 10000,
+      "transition": {
+        "type": "fade",
+        "durationMs": 350
+      },
+      "source": {
+        "kind": "native"
+      }
+    }
+  ],
+  "sections": [],
+  "assets": [],
+  "masters": [],
+  "components": [],
+  "metadata": {
+    "createdAt": "2026-09-10T05:16:51.840Z",
+    "updatedAt": "2026-09-10T05:16:51.840Z",
+    "engineVersion": "1.5.0-phase13-command-api"
+  }
+}

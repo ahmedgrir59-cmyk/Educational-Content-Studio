@@ -1,0 +1,51 @@
+Educational Content Studio — Exact Interaction Editor V3 + Safe Legacy Capture
+Phase 18 / 18B validation
+Date: 2026-09-10
+
+Version: 1.13.0-exact-interaction-editor-v3
+Project Schema: v5 (backward-compatible optional interaction/capture fields)
+Desktop Bridge: v5
+Security Protocol: v2
+Command API: 105 commands
+
+PHASE 18 RESULTS
+- Phase 18 static contract: 21/21 PASS
+- TypeScript typecheck: PASS
+- TypeScript build/static copy: PASS
+- Full core regression: 105/105 PASS
+- License service tests: 5/5 PASS
+- Security foundation checks: 20/20 PASS
+- Security v2 checks: 27/27 PASS
+- Teacher runtime + recovery checks: 18/18 PASS
+- Desktop native-I/O contract: PASS
+- Native filesystem + ZIP static contract: PASS
+- Real Chrome capture fixture: PASS
+  * captured states: 3 (Base + Step 1 + Step 2)
+  * stored snapshots script/inline-handler free: PASS
+  * sandbox parent-DOM isolation: PASS
+
+IMPLEMENTED SCOPE
+- Base + click states preserved under one recognized history slide.
+- State trigger modes: click / with-previous / after-previous / auto delay.
+- State-aware Exact DOM patches, nested sidebar states and Click Lane.
+- Direct drag/resize/text edit plus simplified Arabic formatting controls.
+- Legacy audio/video play, replace and promote to native media timeline.
+- Timeline playhead + non-destructive split for editable audio/video.
+- Published-show/Teacher Runtime traversal through internal interaction states.
+- Portable copy/merge and asset cleanup protect interaction-only media.
+- Safe Legacy Capture for custom script-driven standalone legacy scenes:
+  isolated sandbox execution, explicit user capture, script-free saved DOM states.
+- Captured-state media assets survive copy/merge/cleanup/publish.
+
+PRESERVATION
+- Existing encrypted ECS container/security model remains intact.
+- License/device/session contracts remain intact.
+- Native encrypted recovery remains intact.
+- Project Schema remains v5; new fields are optional.
+
+KNOWN BOUNDARIES
+- Capture intentionally blocks external network access. Legacy interactions that require remote APIs/CDNs or multi-page/window navigation need source-specific handling/localization.
+- A user-specific real legacy lesson still requires a manual acceptance pass when that exact lesson file is available for testing.
+
+WINDOWS BUILD NOTE
+Rust/Cargo is not installed in this verification environment, so a real Windows Tauri executable was not compiled here. The Web Preview, Rust/Tauri source, browser capture behavior and native/security contracts are validated; the final EXE still requires the Windows Rust/Tauri toolchain.

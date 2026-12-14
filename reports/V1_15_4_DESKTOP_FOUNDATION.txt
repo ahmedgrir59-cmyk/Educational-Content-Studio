@@ -1,0 +1,1 @@
+Desktop native-I/O contract: PASS

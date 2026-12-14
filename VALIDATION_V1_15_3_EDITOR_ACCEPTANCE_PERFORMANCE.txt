@@ -1,0 +1,94 @@
+Educational Content Studio — v1.15.3 Editor Acceptance & Performance Closure
+Date: 2026-09-11
+
+Version: 1.15.3-editor-acceptance-performance-closure
+Project Schema: v5
+Desktop Bridge: v5
+Security Protocol: v2
+ECS Container: v1
+Command API: 106 public commands
+
+WHY THIS RELEASE EXISTS
+- Comprehensive review of v1.15.2 found performance and acceptance gaps even though prior static/contracts passed.
+- This release intentionally closes editor behavior/performance gaps instead of adding another major feature phase.
+
+IMPLEMENTED
+1) PERFORMANCE / HISTORY
+- ProjectStore history no longer structuredClone()s the whole project as an extra pre-command snapshot.
+- Ordinary reducer execution clones the project once, then executes batch atomic commands in-place on that new immutable snapshot.
+- Continuous drag/resize clones once at gesture start; pointer-move updates mutate only the isolated gesture working copy.
+- One drag/resize gesture remains one Undo checkpoint.
+- Per-slide dirty state uses revision counters, not JSON.stringify(slide).
+
+2) SAVE SLIDE VS SAVE PROJECT
+- Save Slide persists the current slide as an independent draft checkpoint.
+- Desktop: slide.replace is appended to the encrypted native recovery journal; no .ecsproj rewrite is performed.
+- Save Project remains the operation that writes the whole encrypted .ecsproj container.
+- Web preview keeps a separate IndexedDB slideDrafts store for development use.
+
+3) CLICK-STATE ACCEPTANCE UX
+- Base / Click interaction states render as real visual mini-thumbnails under the parent slide.
+- Selecting a Legacy click highlights DOM nodes affected by that state.
+- Selecting a Native reveal order highlights affected native elements.
+- LegacyInteractionState supports optional real atMs timing markers.
+- Untimed click markers are visually marked as untimed rather than pretending to be synchronized.
+- Timed legacy markers can be dragged on the timeline; timestamp commits once on pointer-up.
+- Native click lane derives timing from actual animation delay values.
+
+4) TEXT BOX ACCEPTANCE
+- Text auto-fit is explicit/optional and command-driven.
+- With auto-fit OFF, text overflow shows a visible warning instead of silently changing font size.
+- Teacher Runtime honors text auto-fit too.
+
+5) LIST / ITEM EDITING
+- Native BulletList can be exploded into independent editable Text elements in one undoable batch.
+- Each generated point can then have its own color, position and reveal order.
+- Legacy LI nodes remain independently selectable when the source DOM exposes them.
+
+6) SAFE LEGACY CAPTURE HARDENING
+- Capture messages must match both the random channel token and event.source === capture iframe contentWindow.
+
+7) RECENT PROJECTS / SHOWS
+- Project Hub now shows local lightweight Recent metadata for projects and shows.
+- Removing an item from Recent does not delete the file.
+- JavaScript does not directly open a stored path. Desktop reopen still routes through the native file-grant dialog by design.
+
+AUTOMATED VALIDATION
+- TypeScript typecheck: PASS
+- Build/static copy: PASS
+- Core regression: 124/124 PASS
+- v1.15.3 acceptance/performance contract + synthetic stress: 23/23 PASS
+- v1.15.2 preservation contract: 24/24 PASS
+- Phase 18 static contract: 26/26 PASS
+- Phase 19 static contract: 20/20 PASS
+- Phase 20 static contract: 25/25 PASS
+- ECS container tests: 5/5 PASS
+- License service tests: 5/5 PASS
+- Security foundation: 20/20 PASS
+- Security v2: 27/27 PASS
+- Teacher Runtime + Recovery: 18/18 PASS
+- Desktop native-I/O contract: PASS
+- Native filesystem + ZIP contract: PASS
+- SECURITY_SHA256.txt direct verification: PASS
+- SECURITY_V2_SHA256.txt direct verification: PASS
+
+SYNTHETIC PERFORMANCE GUARD
+- Dataset: 150 slides × 12 text elements = 1,800 elements.
+- Gesture: 100 continuous pointer-like move updates on a middle slide.
+- Result in validation environment: ~11 ms for 100 updates, ~1.3 MB observed heap delta.
+- Undo restores the entire gesture as one checkpoint.
+- These values are environment-specific guards, NOT Windows EXE commercial acceptance numbers.
+
+IMPORTANT LIMITS / NOT CLAIMED AS CLOSED
+- Full manual browser acceptance on the user's real Legacy lesson is still required.
+- Windows Tauri EXE has not been built/validated in this environment because Rust/Cargo is unavailable here.
+- Arbitrary semantic Group/Ungroup for every unknown Legacy DOM structure still needs a structural-patch/multi-node model.
+- Voice split at Click N requires a real time marker; the system does not guess one.
+- Persistent one-click reopening of a recent file by stored path is deliberately not implemented in JavaScript; a future Native persisted-grant design is required.
+- Complex PDF ingestion and Remote Generative AI remain outside this closure.
+
+ACCEPTANCE INTERPRETATION
+- Code / automated preservation: PASS.
+- Editor performance architecture: materially improved and stress-guarded.
+- Real-lesson manual acceptance: PENDING USER RUN.
+- Commercial Windows release validation: PENDING WINDOWS EXE.

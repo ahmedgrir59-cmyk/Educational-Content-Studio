@@ -1,0 +1,33 @@
+{
+  "protocol": "ecs-command-plan",
+  "protocolVersion": 1,
+  "id": "plan-2949aa5d-04ef-4d56-ac2d-e1f97f12aa3f",
+  "source": "ai",
+  "title": "AI-style reviewed demo",
+  "description": "Demo plan created locally; no AI service is called.",
+  "createdAt": "2026-09-10T05:16:51.843Z",
+  "base": {
+    "projectId": "project-78e0b7a2-1610-475a-93a9-a7ece7610070",
+    "schemaVersion": 4,
+    "revision": "r1-9533509e"
+  },
+  "commands": [
+    {
+      "type": "slide.rename",
+      "slideId": "slide-3c72d307-a45a-47eb-84b6-626be70f6433",
+      "name": "شريحة تم تعديلها عبر Command API"
+    },
+    {
+      "type": "text.setContent",
+      "slideId": "slide-3c72d307-a45a-47eb-84b6-626be70f6433",
+      "elementId": "text-06b70620-a3e8-4f11-b91a-0ca40929fcd6",
+      "text": "Command API\nReview → Apply → Undo"
+    },
+    {
+      "type": "text.setColor",
+      "slideId": "slide-3c72d307-a45a-47eb-84b6-626be70f6433",
+      "elementId": "text-06b70620-a3e8-4f11-b91a-0ca40929fcd6",
+      "color": "#0F766E"
+    }
+  ]
+}

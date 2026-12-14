@@ -1,0 +1,7 @@
+src-tauri/src/security.rs: OK
+src-tauri/src/lib.rs: OK
+src/desktop/security.ts: OK
+src/desktop/securityGate.ts: OK
+docs/SECURITY_SESSION_FOUNDATION.md: OK
+docs/LICENSE_SERVICE_PROTOCOL_V1.md: OK
+scripts/check-security-foundation.mjs: OK

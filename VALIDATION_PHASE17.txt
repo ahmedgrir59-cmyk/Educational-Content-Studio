@@ -1,0 +1,31 @@
+Educational Content Studio — Teacher Runtime + Encrypted Recovery
+Version: 1.12.0-teacher-runtime-recovery
+
+TYPECHECK: PASS
+BUILD: PASS
+FULL NODE REGRESSION: 94/94 PASS
+LICENSE SERVICE TESTS: 5/5 PASS
+SECURITY V2 STATIC CONTRACT: 27/27 PASS
+SECURITY FOUNDATION STATIC CONTRACT: 20/20 PASS
+TEACHER RUNTIME + RECOVERY STATIC CONTRACT: 18/18 PASS
+DESKTOP CONTRACT: PASS
+NATIVE IO CONTRACT: PASS
+
+RUNTIME DIST SMOKE:
+/web/                              200
+/src/editor/main.js                200
+/src/runtime/teacherRuntime.js     200
+/src/runtime/publishedShow.js      200
+/src/desktop/bridge.js             200
+/web/styles.css                    200
+
+Project schema: v5
+Desktop bridge: v5
+Security protocol: v2
+ECS container format: v1
+Teacher runtime: enabled
+Encrypted .ecsshow native path: implemented
+Native encrypted recovery journal: implemented
+
+LIMITATION:
+Rust/Cargo toolchain is unavailable in this validation environment. Rust code is contract/static checked but a Windows release executable was not compiled here.

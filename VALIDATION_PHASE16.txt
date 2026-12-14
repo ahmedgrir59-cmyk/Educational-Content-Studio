@@ -1,0 +1,44 @@
+ECS PHASE 16 VALIDATION
+=======================
+Version: 1.11.0-secured-containers
+Project schema: v5
+Desktop bridge: v4
+Security protocol: v2
+ECS binary container format: v1
+
+TypeScript build: PASS
+Full JS/Core regression: 89/89 PASS
+License service integration tests: 5/5 PASS
+Security v2 static/contract checks: 27/27 PASS
+Legacy security checks: 20/20 PASS
+Desktop contract: PASS
+Native IO contract: PASS
+License service local E2E bootstrap: PASS
+  - secret generation
+  - SQLite license creation
+  - service startup
+  - GET /health -> protocolVersion 2
+
+Runtime dist HTTP:
+/                         200
+/src/editor/main.js       200
+/src/desktop/bridge.js    200
+/src/desktop/security.js  200
+/web/styles.css           200
+
+Security properties validated in executable reference/contract tests:
+- license codes hashed at rest
+- device tokens hashed at rest and rotated per session
+- device replacement increments generation
+- Ed25519 lease signatures
+- production HTTPS requirement
+- memory-only session content capability on client design
+- custom ECS binary magic (not ZIP/HTML)
+- per-file random encryption key
+- AES-256-GCM authenticated encryption
+- wrong-key rejection
+- tamper detection
+- atomic save/last-good rollback path
+
+Important limitation:
+Rust/Cargo toolchain is unavailable in this build environment. Rust sources were contract/static reviewed but Windows Rust compilation and executable runtime integration remain to be run on a Windows machine with Rust/Cargo + MS Build Tools.

@@ -1,0 +1,76 @@
+Educational Content Studio — v1.15.5 Release Blockers & Memory Architecture
+Date: 2026-09-12
+Version: 1.15.5-release-blockers-memory-architecture
+Project Schema: v5
+Desktop Bridge: v5
+Security Protocol: v2
+
+STATUS
+- Source candidate automated validation: PASS
+- Commercial Windows EXE validation: PENDING ENVIRONMENT
+- Unified release gate: BLOCKED ONLY by 2 environment lockfiles:
+  * package-lock.json (root): npm registry/cache unavailable for @tauri-apps/cli 2.0.0
+  * src-tauri/Cargo.lock: Rust/Cargo not installed in validation environment
+- license-service/package-lock.json: PRESENT and generated successfully
+- Lockfiles MUST be completed on the real Windows release machine using GENERATE_RELEASE_LOCKS_WINDOWS.bat.
+- BUILD_SECURED_DESKTOP_WINDOWS.bat uses npm ci + cargo metadata --locked, runs npm run release:verify, and refuses the build if any release gate fails.
+
+FINAL AUTOMATED PRESERVATION RUN
+- TypeScript: PASS
+- Build: PASS
+- Core regression: 128/128 PASS
+- Container security: 7/7 PASS
+- License service: 7/7 PASS
+- Phase 18: 26/26 PASS
+- Phase 19: 20/20 PASS
+- Phase 20: 25/25 PASS
+- v1.15.2 preservation: 24/24 PASS
+- v1.15.3 preservation: 23/23 PASS
+- v1.15.4 preservation: 22/22 PASS
+- v1.15.5 release blockers: 38/38 PASS
+- v1.15.5 strict stress: PASS
+- Security Foundation: 20/20 PASS
+- Security v2: 28/28 PASS
+- Teacher Runtime/Recovery: 18/18 PASS
+- Desktop contract: PASS
+- Native filesystem/ZIP contract: PASS
+- SECURITY_SHA256.txt direct verification: PASS
+- SECURITY_V2_SHA256.txt direct verification: PASS
+
+STRICT STRESS (latest run)
+- 300 slides + 220 reviewed commands: ~243 ms, projected full project not retained
+- 1000 continuous move updates: ~3.5 ms, one Undo checkpoint, ~7 KB history snapshot
+- Heavy Legacy states: 260 edits remain within 50 entries / 48 MiB cap; observed ~21 MiB
+
+RELEASE-BLOCKER FIXES VERIFIED
+- Command-plan review uses one working clone + in-place commands.
+- Runtime exact media prefers transient Blob URLs and revokes owned URLs.
+- Exact package references retain asset tokens instead of repeated Base64 copies.
+- Desktop media import avoids JS Base64 for native files.
+- Web Preview ZIP budgets: 192 MiB compressed / 512 MiB expanded / 64 MiB per entry.
+- Web package embedded-asset budget: 256 MiB; HTML entry budget: 24 MiB.
+- Browser/native ZIP resource budgets + traversal/alias/output-length checks.
+- Recovery batch byte accounting fixed; undo/redo baseline checkpoint debounced.
+- Web slide drafts have write + restore paths.
+- Editor useful render waits for valid desktop security gate.
+- Session watchdog hard-locks editor on invalid/expired session.
+- Native plaintext cache is bounded, cleaned on invalid session/startup, and releasable.
+- Large projects bound slide-list DOM to a 120-slide window.
+- Content root remains server-side; clients receive versioned epoch key envelopes only.
+- License service enforces app/bridge compatibility and separates limiter keys by IP/device.
+- ECS Bundle v2 uses bounded chunks, authenticated encryption, key epochs, and pre-replace verification.
+- Project/show structural resource limits are enforced.
+- Tauri asset scope is narrowed to native-import-cache.
+- Production CSP excludes local dev origin.
+- Release toolchain pins Node 22.5+ (major 22) and npm 10.x.
+- Windows release build is lockfile-first (`npm ci`, `cargo metadata --locked`).
+- Unified release verification includes strict stress.
+
+KNOWN ENVIRONMENT-GATED WORK BEFORE COMMERCIAL RELEASE
+1. Generate root package-lock.json from registry-resolved npm install on the actual release machine.
+2. Generate src-tauri/Cargo.lock using the real Rust toolchain.
+3. Run npm run release:verify until Release Gate is fully PASS (0 blockers).
+4. Build the real Windows Tauri Release binary.
+5. Perform Windows/WebView2 E2E tests: DPAPI/Credential Store, session expiry hard-lock, replacement-device flow, tamper/wrong-key, crash/power-loss recovery, large media, 100–200+ real slides, RAM/drag/save metrics.
+
+No lockfile was fabricated in this source candidate.

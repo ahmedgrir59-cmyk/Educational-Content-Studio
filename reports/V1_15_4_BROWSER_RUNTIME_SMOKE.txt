@@ -1,0 +1,15 @@
+{
+  "pass": true,
+  "captureMessages": 3,
+  "reasons": [
+    "initial",
+    "mutation",
+    "settled"
+  ],
+  "mediaCaptured": true,
+  "fidelity": {
+    "screens": 3,
+    "placeholders": 2,
+    "x": 50
+  }
+}
